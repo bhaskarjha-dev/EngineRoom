@@ -1,0 +1,109 @@
+[build-system]
+requires = ["uv_build>=0.9.0,<0.14.0"]
+build-backend = "uv_build"
+
+[project]
+name = "engineroom"
+version = "0.1.0"
+description = "Self-hosted LLM serving study and Kubernetes multi-LoRA platform with SLOs and a decision-only Go controller"
+readme = "README.md"
+license = { text = "Apache-2.0" }
+authors = [{ name = "Bhaskar Jha" }]
+requires-python = ">=3.13,<3.15"
+dependencies = [
+    "anthropic>=2.10.0,<3.0.0",
+    "fastapi>=0.133.0,<1.0.0",
+    "google-genai>=3.5.0,<4.0.0",
+    "guidellm==0.8.1",
+    "httpx>=0.28.0,<1.0.0",
+    "jsonschema>=4.23.0,<5.0.0",
+    "mlflow>=3.16.0,<4.0.0",
+    "numpy>=2.2.0,<3.0.0",
+    "openai>=3.50.0,<4.0.0",
+    "opentelemetry-api>=1.43.0,<2.0.0",
+    "opentelemetry-exporter-otlp-proto-http>=1.43.0,<2.0.0",
+    "opentelemetry-sdk>=1.43.0,<2.0.0",
+    "opentelemetry-semantic-conventions==0.66b2",
+    "opentelemetry-util-genai>=1.2b0,<2.0.0",
+    "prometheus-client>=0.21.0,<1.0.0",
+    "psutil>=6.0.0,<8.0.0",
+    "pydantic>=2.13.0,<3.0.0",
+    "pyyaml>=6.0.2,<7.0.0",
+    "rich>=14.0.0,<16.0.0",
+    "scipy>=1.17.0,<2.0.0",
+    "typer>=0.24.0,<1.0.0",
+    "uvicorn[standard]>=0.34.0,<1.0.0",
+]
+
+[project.optional-dependencies]
+vllm = [
+    "accelerate>=1.8.0; sys_platform == 'linux'",
+    "datasets>=3.4.0; sys_platform == 'linux'",
+    "peft>=0.16.0; sys_platform == 'linux'",
+    "safetensors>=0.5.0; sys_platform == 'linux'",
+    "transformers>=4.50.0; sys_platform == 'linux'",
+    "vllm>=0.32.0; sys_platform == 'linux'",
+]
+quant = [
+    "accelerate>=1.8.0; sys_platform == 'linux'",
+    "datasets>=3.4.0; sys_platform == 'linux'",
+    "llmcompressor>=0.14.0; sys_platform == 'linux'",
+    "peft>=0.16.0; sys_platform == 'linux'",
+    "safetensors>=0.5.0; sys_platform == 'linux'",
+    "transformers>=4.50.0; sys_platform == 'linux'",
+]
+eval = [
+    "inspect-ai>=0.3.280,<0.4.0",
+]
+
+[project.scripts]
+engineroom = "engineroom.cli:app"
+
+[dependency-groups]
+dev = [
+    "anyio>=4.8.0,<5.0.0",
+    "hypothesis>=6.150.0,<7.0.0",
+    "prek>=0.5.0,<1.0.0",
+    "pyrefly>=1.4.0,<2.0.0",
+    "pytest>=9.0.0,<10.0.0",
+    "respx>=0.22.0,<1.0.0",
+    "ruff>=0.17.0,<0.18.0",
+    "zizmor>=1.32.0,<2.0.0",
+]
+
+[tool.uv]
+exclude-newer = "2026-11-21T00:00:00Z"
+environments = [
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+    "sys_platform == 'win32' and platform_machine == 'AMD64'",
+]
+conflicts = [
+    [
+        { extra = "vllm" },
+        { extra = "quant" },
+    ],
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 100
+src = ["src", "tests", "scripts", "bench", "eval", "quantize"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B", "SIM", "RUF", "S"]
+ignore = ["B008", "S101", "S105", "S106", "S603", "S607"]
+
+[tool.pyrefly]
+python_version = "3.13"
+project-includes = ["src", "tests", "scripts"]
+search_path = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src"]
+addopts = "-ra -q"
+markers = [
+    "gpu: tests requiring local NVIDIA CUDA GPU",
+    "envtest: tests requiring Go controller-runtime envtest binaries",
+    "kind: tests requiring local Docker and kind Kubernetes cluster",
+]
