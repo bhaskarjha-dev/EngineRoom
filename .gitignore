@@ -1,0 +1,62 @@
+# Private planning documents - never commit
+.spec/
+CONTRACT.md
+
+# Environments and caches
+.venv/
+.venv-*/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+htmlcov/
+*.egg-info/
+dist/
+build/
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Model weights, adapters, and quantized checkpoints (hosted externally / fetched deterministically)
+weights/
+checkpoints/
+models/
+adapters/
+*.safetensors
+*.bin
+*.pt
+*.pth
+*.onnx
+*.gguf
+
+# Binary logs and profiler artifacts
+*.eval
+*.nsys-rep
+*.qdrep
+*.ncu-rep
+*.sqlite
+*.sqlite3
+*.db
+mlruns/
+mlartifacts/
+
+# Go binaries and envtest assets
+bin/
+controller/bin/
+controller/cover.out
+
+# Infrastructure state and caches
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+*.tfvars
+!*.tfvars.example
+
+# Temporary benchmark outputs
+results/tmp/
+results/live_raw/
