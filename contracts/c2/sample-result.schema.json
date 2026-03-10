@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Per-(case, epoch) output line stored in samples.jsonl.",
+  "properties": {
+    "cached_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Cached Tokens",
+      "type": "integer"
+    },
+    "case_id": {
+      "minLength": 1,
+      "title": "Case Id",
+      "type": "string"
+    },
+    "cluster": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cluster"
+    },
+    "cost_inr": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Cost Inr",
+      "type": "number"
+    },
+    "cost_usd": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Cost Usd",
+      "type": "number"
+    },
+    "epoch": {
+      "default": 1,
+      "minimum": 1,
+      "title": "Epoch",
+      "type": "integer"
+    },
+    "input_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Input Tokens",
+      "type": "integer"
+    },
+    "invariant_violations": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Invariant Violations",
+      "type": "array"
+    },
+    "latency_ms": {
+      "default": 0.0,
+      "minimum": 0.0,
+      "title": "Latency Ms",
+      "type": "number"
+    },
+    "output_tokens": {
+      "default": 0,
+      "minimum": 0,
+      "title": "Output Tokens",
+      "type": "integer"
+    },
+    "scores": {
+      "additionalProperties": {
+        "type": "number"
+      },
+      "title": "Scores",
+      "type": "object"
+    },
+    "trace_id": {
+      "default": "",
+      "title": "Trace Id",
+      "type": "string"
+    }
+  },
+  "required": [
+    "case_id",
+    "scores"
+  ],
+  "title": "SampleResult",
+  "type": "object"
+}

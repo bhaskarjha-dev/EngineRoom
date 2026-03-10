@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Single blind human judgement in calibration/labels.jsonl.",
+  "properties": {
+    "cluster_id": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Cluster Id"
+    },
+    "dimension": {
+      "enum": [
+        "correctness",
+        "groundedness"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "item_id": {
+      "minLength": 1,
+      "title": "Item Id",
+      "type": "string"
+    },
+    "label_set_version": {
+      "minLength": 1,
+      "title": "Label Set Version",
+      "type": "string"
+    },
+    "labeled_at": {
+      "format": "date-time",
+      "title": "Labeled At",
+      "type": "string"
+    },
+    "note": {
+      "default": "",
+      "title": "Note",
+      "type": "string"
+    },
+    "rater_id": {
+      "enum": [
+        "r1",
+        "r1_washout",
+        "r2"
+      ],
+      "title": "Rater Id",
+      "type": "string"
+    },
+    "rubric_version": {
+      "minLength": 1,
+      "title": "Rubric Version",
+      "type": "string"
+    },
+    "sitting_id": {
+      "minLength": 1,
+      "title": "Sitting Id",
+      "type": "string"
+    },
+    "verdict": {
+      "enum": [
+        "pass",
+        "fail",
+        "unknown"
+      ],
+      "title": "Verdict",
+      "type": "string"
+    }
+  },
+  "required": [
+    "item_id",
+    "rater_id",
+    "dimension",
+    "verdict",
+    "rubric_version",
+    "label_set_version",
+    "sitting_id",
+    "labeled_at"
+  ],
+  "title": "HumanLabelRecord",
+  "type": "object"
+}

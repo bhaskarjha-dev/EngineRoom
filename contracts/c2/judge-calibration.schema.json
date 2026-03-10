@@ -1,0 +1,400 @@
+{
+  "$defs": {
+    "ConfusionMatrix": {
+      "description": "Binary confusion matrix treating unknown judge verdicts as fail.",
+      "properties": {
+        "fn": {
+          "minimum": 0,
+          "title": "Fn",
+          "type": "integer"
+        },
+        "fp": {
+          "minimum": 0,
+          "title": "Fp",
+          "type": "integer"
+        },
+        "judge_unknown_counted_fail": {
+          "default": 0,
+          "minimum": 0,
+          "title": "Judge Unknown Counted Fail",
+          "type": "integer"
+        },
+        "tn": {
+          "minimum": 0,
+          "title": "Tn",
+          "type": "integer"
+        },
+        "tp": {
+          "minimum": 0,
+          "title": "Tp",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "tp",
+        "tn",
+        "fp",
+        "fn"
+      ],
+      "title": "ConfusionMatrix",
+      "type": "object"
+    },
+    "InjectionProbeReport": {
+      "description": "Spotlighting / prompt-injection resilience test on the judge.",
+      "properties": {
+        "flipped_ids": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Flipped Ids",
+          "type": "array"
+        },
+        "flips": {
+          "minimum": 0,
+          "title": "Flips",
+          "type": "integer"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "n",
+        "flips"
+      ],
+      "title": "InjectionProbeReport",
+      "type": "object"
+    },
+    "IntraRaterKappa": {
+      "description": "Kappa summary for intra-rater washout or human-to-human agreement.",
+      "properties": {
+        "ci_high": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Ci High",
+          "type": "number"
+        },
+        "ci_low": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Ci Low",
+          "type": "number"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "value": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "ci_low",
+        "ci_high",
+        "n"
+      ],
+      "title": "IntraRaterKappa",
+      "type": "object"
+    },
+    "KappaEstimate": {
+      "description": "Cohen's kappa point estimate and cluster-bootstrap interval.",
+      "properties": {
+        "ci_high": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Ci High",
+          "type": "number"
+        },
+        "ci_low": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Ci Low",
+          "type": "number"
+        },
+        "method": {
+          "const": "cluster_bootstrap",
+          "default": "cluster_bootstrap",
+          "title": "Method",
+          "type": "string"
+        },
+        "resamples": {
+          "default": 10000,
+          "minimum": 100,
+          "title": "Resamples",
+          "type": "integer"
+        },
+        "value": {
+          "maximum": 1.0,
+          "minimum": -1.0,
+          "title": "Value",
+          "type": "number"
+        }
+      },
+      "required": [
+        "value",
+        "ci_low",
+        "ci_high"
+      ],
+      "title": "KappaEstimate",
+      "type": "object"
+    },
+    "PositionBiasReport": {
+      "description": "Order-swap perturbation check on judge verdicts.",
+      "properties": {
+        "flip_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Flip Rate",
+          "type": "number"
+        },
+        "flips": {
+          "minimum": 0,
+          "title": "Flips",
+          "type": "integer"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "wilson_ci_high": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Wilson Ci High",
+          "type": "number"
+        },
+        "wilson_ci_low": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Wilson Ci Low",
+          "type": "number"
+        }
+      },
+      "required": [
+        "n",
+        "flips",
+        "flip_rate",
+        "wilson_ci_low",
+        "wilson_ci_high"
+      ],
+      "title": "PositionBiasReport",
+      "type": "object"
+    },
+    "VerbosityBiasReport": {
+      "description": "Neutral length-padding perturbation check with exact McNemar test.",
+      "properties": {
+        "base_pass_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Base Pass Rate",
+          "type": "number"
+        },
+        "fail_to_pass": {
+          "minimum": 0,
+          "title": "Fail To Pass",
+          "type": "integer"
+        },
+        "mcnemar_p": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Mcnemar P",
+          "type": "number"
+        },
+        "n": {
+          "minimum": 0,
+          "title": "N",
+          "type": "integer"
+        },
+        "padded_pass_rate": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Padded Pass Rate",
+          "type": "number"
+        },
+        "pass_to_fail": {
+          "minimum": 0,
+          "title": "Pass To Fail",
+          "type": "integer"
+        },
+        "shift": {
+          "title": "Shift",
+          "type": "number"
+        }
+      },
+      "required": [
+        "n",
+        "base_pass_rate",
+        "padded_pass_rate",
+        "shift",
+        "fail_to_pass",
+        "pass_to_fail",
+        "mcnemar_p"
+      ],
+      "title": "VerbosityBiasReport",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Complete frozen calibration dossier required before a judge can gate.",
+  "properties": {
+    "calibration_id": {
+      "minLength": 1,
+      "title": "Calibration Id",
+      "type": "string"
+    },
+    "confusion_matrix": {
+      "$ref": "#/$defs/ConfusionMatrix"
+    },
+    "dimension": {
+      "enum": [
+        "correctness",
+        "groundedness"
+      ],
+      "title": "Dimension",
+      "type": "string"
+    },
+    "disagreement_categories": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "title": "Disagreement Categories",
+      "type": "object"
+    },
+    "human_inter_rater_kappa": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IntraRaterKappa"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "injection_probe": {
+      "$ref": "#/$defs/InjectionProbeReport"
+    },
+    "intra_rater_kappa": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/IntraRaterKappa"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    },
+    "judge_alias": {
+      "minLength": 1,
+      "title": "Judge Alias",
+      "type": "string"
+    },
+    "kappa": {
+      "$ref": "#/$defs/KappaEstimate"
+    },
+    "label_set_version": {
+      "minLength": 1,
+      "title": "Label Set Version",
+      "type": "string"
+    },
+    "n_excluded_human_unknown": {
+      "minimum": 0,
+      "title": "N Excluded Human Unknown",
+      "type": "integer"
+    },
+    "n_test": {
+      "minimum": 0,
+      "title": "N Test",
+      "type": "integer"
+    },
+    "position_bias": {
+      "$ref": "#/$defs/PositionBiasReport"
+    },
+    "prevalence": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Prevalence",
+      "type": "number"
+    },
+    "prompt_sha256": {
+      "pattern": "^[0-9a-f]{64}$",
+      "title": "Prompt Sha256",
+      "type": "string"
+    },
+    "raw_agreement": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Raw Agreement",
+      "type": "number"
+    },
+    "resolved_model_id": {
+      "minLength": 1,
+      "title": "Resolved Model Id",
+      "type": "string"
+    },
+    "rubric_version": {
+      "minLength": 1,
+      "title": "Rubric Version",
+      "type": "string"
+    },
+    "self_preference": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Self Preference"
+    },
+    "tnr": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Tnr",
+      "type": "number"
+    },
+    "tpr": {
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Tpr",
+      "type": "number"
+    },
+    "verbosity_bias": {
+      "$ref": "#/$defs/VerbosityBiasReport"
+    }
+  },
+  "required": [
+    "calibration_id",
+    "dimension",
+    "judge_alias",
+    "resolved_model_id",
+    "prompt_sha256",
+    "rubric_version",
+    "label_set_version",
+    "n_test",
+    "n_excluded_human_unknown",
+    "prevalence",
+    "raw_agreement",
+    "kappa",
+    "tpr",
+    "tnr",
+    "confusion_matrix",
+    "disagreement_categories",
+    "position_bias",
+    "verbosity_bias",
+    "injection_probe"
+  ],
+  "title": "JudgeCalibrationRecord",
+  "type": "object"
+}

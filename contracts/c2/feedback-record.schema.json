@@ -1,0 +1,117 @@
+{
+  "$defs": {
+    "UxTimings": {
+      "description": "Optional streaming UX latency timings from ControlRoom sidecar.",
+      "properties": {
+        "total_ms": {
+          "minimum": 0.0,
+          "title": "Total Ms",
+          "type": "number"
+        },
+        "ttft_ms": {
+          "minimum": 0.0,
+          "title": "Ttft Ms",
+          "type": "number"
+        }
+      },
+      "required": [
+        "ttft_ms",
+        "total_ms"
+      ],
+      "title": "UxTimings",
+      "type": "object"
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "description": "Canonical Contract C2 user feedback input consumed by holdout online.",
+  "properties": {
+    "created_at": {
+      "format": "date-time",
+      "title": "Created At",
+      "type": "string"
+    },
+    "rating": {
+      "enum": [
+        "up",
+        "down"
+      ],
+      "title": "Rating",
+      "type": "string"
+    },
+    "reason": {
+      "enum": [
+        "wrong_conclusion",
+        "unsupported_citation",
+        "wrong_span",
+        "source_out_of_date",
+        "wrong_owner",
+        "latency_too_slow",
+        "bad_tool_call",
+        "wrong_refusal",
+        "accurate_citation",
+        "clear_preview",
+        "other"
+      ],
+      "title": "Reason",
+      "type": "string"
+    },
+    "record_id": {
+      "minLength": 1,
+      "title": "Record Id",
+      "type": "string"
+    },
+    "run_id": {
+      "minLength": 1,
+      "title": "Run Id",
+      "type": "string"
+    },
+    "seq": {
+      "minimum": 0,
+      "title": "Seq",
+      "type": "integer"
+    },
+    "suite_target": {
+      "enum": [
+        "citeright",
+        "dutybound",
+        "standalone"
+      ],
+      "title": "Suite Target",
+      "type": "string"
+    },
+    "tenant_id": {
+      "minLength": 1,
+      "title": "Tenant Id",
+      "type": "string"
+    },
+    "trace_id": {
+      "minLength": 1,
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "ux_timings": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/UxTimings"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null
+    }
+  },
+  "required": [
+    "record_id",
+    "run_id",
+    "seq",
+    "trace_id",
+    "tenant_id",
+    "suite_target",
+    "rating",
+    "reason",
+    "created_at"
+  ],
+  "title": "FeedbackRecord",
+  "type": "object"
+}
