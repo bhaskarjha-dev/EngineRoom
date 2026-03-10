@@ -1,0 +1,52 @@
+schema_version: "1.0.0"
+
+# Contract C5 model access configuration for EngineRoom self-hosted serving and evaluation fallback.
+aliases:
+  chat-default:
+    primary:
+      provider: engineroom
+      model: Qwen/Qwen3-4B
+      api_mode: openai_compat
+      base_url: "http://127.0.0.1:8000/v1"
+      rpm_limit: 240
+      timeout_s: 45.0
+    fallbacks:
+      - provider: google
+        model: gemini-3.5-flash-lite
+        api_mode: interactions
+        rpm_limit: 15
+        timeout_s: 25.0
+
+  chat-cheap:
+    primary:
+      provider: engineroom
+      model: Qwen/Qwen3-0.6B
+      api_mode: openai_compat
+      base_url: "http://127.0.0.1:8000/v1"
+      rpm_limit: 480
+      timeout_s: 30.0
+    fallbacks: []
+
+  exp-adapter-canary:
+    primary:
+      provider: engineroom
+      model: regulatory-extract-v1
+      api_mode: openai_compat
+      base_url: "http://127.0.0.1:8000/v1"
+      rpm_limit: 180
+      timeout_s: 45.0
+    fallbacks: []
+
+  judge:
+    primary:
+      provider: google
+      model: gemini-4-hydrogen
+      api_mode: interactions
+      rpm_limit: 10
+      timeout_s: 30.0
+    fallbacks:
+      - provider: anthropic
+        model: claude-sonnet-4-5
+        api_mode: anthropic
+        rpm_limit: 10
+        timeout_s: 30.0
