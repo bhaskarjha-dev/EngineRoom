@@ -1,0 +1,25 @@
+[
+  {
+    "name": "generate_content Qwen/Qwen3-4B",
+    "trace_id": "1a2b3c4d5e6f7a8b9c0d1e2f3a4b5c6d",
+    "span_id": "1122334455667788",
+    "parent_span_id": null,
+    "status": "OK",
+    "semconv_version": "1.3b0",
+    "attributes": {
+      "gen_ai.operation.name": "generate_content",
+      "gen_ai.provider.name": "engineroom",
+      "gen_ai.request.model": "Qwen/Qwen3-4B",
+      "gen_ai.response.model": "Qwen/Qwen3-4B",
+      "gen_ai.usage.input_tokens": 1420,
+      "gen_ai.usage.cache_read.input_tokens": 820,
+      "gen_ai.usage.output_tokens": 184,
+      "app.cost_usd": 0.000054,
+      "app.cost_inr": 0.00459,
+      "app.tenant": "tenant_a",
+      "app.run_id": "study-smoke-001",
+      "app.eval.case_id": "ext-001",
+      "app.genai_semconv_version": "1.3b0"
+    }
+  }
+]
