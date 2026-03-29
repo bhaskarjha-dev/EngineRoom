@@ -1,0 +1,24 @@
+[suite]
+name = "extraction"
+dataset = "eval/cases/extraction_500.jsonl"
+dataset_version = "1.0.0"
+epochs = 1
+target_mde_points = 2.0
+
+[gate]
+decision_test = "paired_bootstrap_ci_low"
+min_ci_low_delta_points = -2.0
+aa_tolerance_points = 1.5
+resamples = 10000
+family_alpha = 0.05
+relevant_globs = ["src/**", "eval/**", "quantize/**", "eval/holdout.toml"]
+
+[[metrics]]
+name = "extraction_schema_score"
+direction = "higher_is_better"
+role = "gated"
+is_judged = false
+
+[budgets]
+max_p95_ttft_ms = 1000.0
+max_p95_tpot_ms = 100.0
