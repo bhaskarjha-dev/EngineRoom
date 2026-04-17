@@ -1,0 +1,23 @@
+name: smoke_vllm_qwen3_0.6b
+study_group: smoke
+engine: vllm
+engine_version: "0.34.0"
+image_digest: "docker.io/vllm/vllm-openai@sha256:local-wheel-0.34.0"
+model_id: Qwen/Qwen3-0.6B
+quantization: bf16
+gpu_profile: rtx-3500-ada-12gb
+port: 8000
+max_model_len: 1024
+gpu_memory_utilization: 0.70
+enable_prefix_caching: true
+enable_lora: false
+schema_constrained: false
+speculative_mode: none
+rates_rps: [1.0, 2.0, 4.0]
+repeats: 1
+workload:
+  name: smoke
+  trace_path: bench/workloads/smoke.jsonl
+  ttft_p95_slo_ms: 1000.0
+  tpot_p95_slo_ms: 100.0
+  max_requests_per_point: 16

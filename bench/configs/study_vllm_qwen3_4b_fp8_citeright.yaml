@@ -1,0 +1,23 @@
+name: study_vllm_qwen3_4b_fp8_citeright
+study_group: study
+engine: vllm
+engine_version: "0.34.0"
+image_digest: "docker.io/vllm/vllm-openai@sha256:local-wheel-0.34.0"
+model_id: Qwen/Qwen3-4B
+quantization: fp8
+gpu_profile: rtx-3500-ada-12gb
+port: 8000
+max_model_len: 2048
+gpu_memory_utilization: 0.85
+enable_prefix_caching: true
+enable_lora: false
+schema_constrained: false
+speculative_mode: none
+rates_rps: [1.0, 2.0, 4.0, 6.0]
+repeats: 3
+workload:
+  name: citeright-rag
+  trace_path: bench/workloads/citeright-rag.jsonl
+  ttft_p95_slo_ms: 1000.0
+  tpot_p95_slo_ms: 100.0
+  max_requests_per_point: 24
