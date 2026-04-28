@@ -1,0 +1,26 @@
+name: ablation_adapter_vs_merged
+study_group: ablation
+engine: vllm
+engine_version: "0.34.0"
+image_digest: "docker.io/vllm/vllm-openai@sha256:local-wheel-0.34.0"
+model_id: Qwen/Qwen3-4B
+quantization: bf16
+gpu_profile: rtx-3500-ada-12gb
+port: 8000
+max_model_len: 1664
+gpu_memory_utilization: 0.82
+enable_prefix_caching: true
+enable_lora: true
+lora_modules: ["regulatory-extract-v1=adapters/regulatory-extract-v1"]
+schema_constrained: true
+speculative_mode: none
+control_arm: merged_weights_bf16
+extra_engine_args: ["--max-num-seqs", "16"]
+rates_rps: [1.0, 2.0, 4.0]
+repeats: 3
+workload:
+  name: dutybound-agent
+  trace_path: bench/workloads/dutybound-agent.jsonl
+  ttft_p95_slo_ms: 1000.0
+  tpot_p95_slo_ms: 100.0
+  max_requests_per_point: 20
