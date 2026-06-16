@@ -1,0 +1,51 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mlflow-registry
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mlflow-registry
+  template:
+    metadata:
+      labels:
+        app: mlflow-registry
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      containers:
+        - name: mlflow
+          image: {{ .Values.registry.image }}
+          command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "{{ .Values.registry.port }}"]
+          ports:
+            - name: http
+              containerPort: {{ .Values.registry.port }}
+          securityContext:
+            allowPrivilegeEscalation: false
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mlflow-registry
+spec:
+  selector:
+    app: mlflow-registry
+  ports:
+    - name: http
+      port: {{ .Values.registry.port }}
+      targetPort: {{ .Values.registry.port }}
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: engineroom-serving-metrics
+spec:
+  selector:
+    matchLabels:
+      app: engineroom-serving
+  endpoints:
+    - port: http
+      path: /metrics
+      interval: 10s

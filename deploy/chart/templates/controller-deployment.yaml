@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: engineroom-controller
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: engineroom-controller-role
+rules:
+  - apiGroups: ["engineroom.bhaskarjha.dev"]
+    resources: ["adapterrollouts", "adapterrollouts/status", "adapterrollouts/finalizers"]
+    verbs: ["get", "list", "watch", "update", "patch"]
+  - apiGroups: [""]
+    resources: ["configmaps"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: engineroom-controller-binding
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: engineroom-controller-role
+subjects:
+  - kind: ServiceAccount
+    name: engineroom-controller
+    namespace: {{ .Release.Namespace }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: engineroom-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: engineroom-controller
+  template:
+    metadata:
+      labels:
+        app: engineroom-controller
+    spec:
+      serviceAccountName: engineroom-controller
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+      containers:
+        - name: manager
+          image: {{ .Values.controller.image }}
+          args:
+            - --health-probe-bind-address=:{{ .Values.controller.port }}
+          env:
+            - name: HOLDOUT_GATE_URL
+              value: {{ .Values.controller.holdoutGateUrl }}
+            - name: PROMETHEUS_URL
+              value: {{ .Values.controller.prometheusUrl }}
+            - name: REGISTRY_URI
+              value: {{ .Values.controller.mlflowUri }}
+          ports:
+            - name: health
+              containerPort: {{ .Values.controller.port }}
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: {{ .Values.controller.port }}
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: {{ .Values.controller.port }}
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
