@@ -1,0 +1,36 @@
+apiVersion: inference.networking.k8s.io/v1
+kind: InferencePool
+metadata:
+  name: {{ .Values.gateway.poolName }}
+  labels:
+    app.kubernetes.io/part-of: engineroom
+spec:
+  selector:
+    matchLabels:
+      app: engineroom-serving
+  targetPorts:
+    - number: {{ .Values.serving.port }}
+  endpointPickerRef:
+    group: ""
+    kind: Service
+    name: {{ .Values.gateway.eppServiceName }}
+    port:
+      number: 9002
+---
+apiVersion: inference.networking.x-k8s.io/v1alpha2
+kind: InferenceObjective
+metadata:
+  name: regulatory-critical
+spec:
+  priority: 100
+  poolRef:
+    name: {{ .Values.gateway.poolName }}
+---
+apiVersion: inference.networking.x-k8s.io/v1alpha2
+kind: InferenceObjective
+metadata:
+  name: regulatory-best-effort
+spec:
+  priority: 10
+  poolRef:
+    name: {{ .Values.gateway.poolName }}
