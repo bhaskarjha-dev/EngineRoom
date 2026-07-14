@@ -1,0 +1,146 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  python-and-simulator:
+    name: Python Lint, Typecheck & Simulator Tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      SIMULATOR: "1"
+      REPLAY_MODE: "1"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
+        with:
+          enable-cache: true
+          python-version: "3.13"
+
+      - name: Sync dependencies
+        run: uv sync --locked --python 3.13
+
+      - name: Lint, typecheck, lock check, and hygiene
+        run: |
+          uv run ruff check src tests scripts
+          uv run ruff format --check src tests scripts
+          uv run pyrefly check
+          uv lock --check
+          uv run python scripts/check_hygiene.py
+
+      - name: Unit, contract, and offline simulator tests
+        run: |
+          uv run pytest tests/ -v
+          uv run engineroom demo
+
+  go-controller-envtest:
+    name: Go Controller Lint & envtest
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version: "1.27.4"
+          cache-dependency-path: controller/go.sum
+
+      - name: Install setup-envtest and run envtest suite
+        working-directory: controller
+        run: |
+          go vet ./...
+          go install sigs.k8s.io/controller-runtime/tools/setup-envtest@latest
+          ENVTEST_ASSETS="$("$(go env GOPATH)/bin/setup-envtest" use 1.37.0 -p path)"
+          KUBEBUILDER_ASSETS="$ENVTEST_ASSETS" go test -v -race ./...
+
+  iac-helm-and-kind:
+    name: OpenTofu, Helm 4 & kind E2E
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup OpenTofu
+        uses: opentofu/setup-opentofu@9d84900f3238fab8cd84ce47d658d25dd008be2f # v1
+        with:
+          tofu_wrapper: false
+
+      - name: Validate and test Terraform/OpenTofu GKE module
+        run: |
+          tofu fmt -check -recursive deploy/terraform/
+          tofu -chdir=deploy/terraform init -backend=false
+          tofu -chdir=deploy/terraform validate
+          tofu -chdir=deploy/terraform test
+
+      - name: Setup Helm 4
+        uses: azure/setup-helm@2f5e7bc67f1f9972ab16657bb795f36d8f04de0e # v5.1.0
+        with:
+          version: "v4.3.2"
+
+      - name: Lint Helm chart
+        run: |
+          helm lint deploy/chart
+          helm template engineroom deploy/chart --namespace engineroom >/dev/null
+
+      - name: Create kind cluster and apply AdapterRollout CRD
+        uses: helm/kind-action@ea822c7bf1874f08e5a491df991c228edffc3376 # v1.15.2
+        with:
+          cluster_name: engineroom-ci
+          config: deploy/kind/kind-config.yaml
+          wait: 120s
+
+      - name: Verify CRD and simulated manifest dry-run in kind
+        run: |
+          kubectl apply -f deploy/chart/crds/adapterrollout-crd.yaml
+          kubectl get crd adapterrollouts.engineroom.bhaskarjha.dev
+
+  security-hygiene:
+    name: Gitleaks & Zizmor Security Hygiene
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3.0.0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Zizmor workflow audit
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          inputs: .github/workflows
