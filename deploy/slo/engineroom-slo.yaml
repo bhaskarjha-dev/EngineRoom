@@ -1,0 +1,53 @@
+version: "prometheus/v1"
+service: "engineroom-serving"
+labels:
+  owner: "engineroom"
+  tier: "serving"
+slos:
+  - name: "availability-priority"
+    objective: 99.5
+    description: "Priority tier request success ratio through queueing and overload shedding"
+    sli:
+      events:
+        error_query: sum(rate(engineroom_requests_total{priority="critical",status=~"5..|429"}[{{.window}}]))
+        total_query: sum(rate(engineroom_requests_total{priority="critical"}[{{.window}}]))
+    alerting:
+      name: "EngineRoomAvailabilityBurn"
+      page_alert:
+        labels:
+          severity: "critical"
+      ticket_alert:
+        labels:
+          severity: "warning"
+
+  - name: "ttft-latency-p95"
+    objective: 95.0
+    description: "Two-part serving SLO: Time-To-First-Token <= 1,000 ms for admitted requests"
+    sli:
+      events:
+        error_query: sum(rate(vllm:time_to_first_token_seconds_count[{{.window}}])) - sum(rate(vllm:time_to_first_token_seconds_bucket{le="1.0"}[{{.window}}]))
+        total_query: sum(rate(vllm:time_to_first_token_seconds_count[{{.window}}]))
+    alerting:
+      name: "EngineRoomTTFTBurn"
+      page_alert:
+        labels:
+          severity: "critical"
+      ticket_alert:
+        labels:
+          severity: "warning"
+
+  - name: "adapter-canary-error-rate"
+    objective: 99.0
+    description: "Canary LoRA adapter request integrity and schema validity budget"
+    sli:
+      events:
+        error_query: sum(rate(engineroom_adapter_errors_total[{{.window}}]))
+        total_query: sum(rate(engineroom_adapter_requests_total[{{.window}}]))
+    alerting:
+      name: "EngineRoomAdapterCanaryBurn"
+      page_alert:
+        labels:
+          severity: "critical"
+      ticket_alert:
+        labels:
+          severity: "warning"
