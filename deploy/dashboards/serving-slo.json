@@ -1,0 +1,59 @@
+{
+  "title": "EngineRoom Serving SLOs & KEDA Signals",
+  "uid": "engineroom-serving-slo",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "p95 TTFT (ms) by Priority Tier",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(vllm:time_to_first_token_seconds_bucket[1m])) by (le, priority)) * 1000",
+          "legendFormat": "{{priority}}"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "ms", "thresholds": {"steps": [{"color": "green", "value": 0}, {"color": "red", "value": 1000}]}}
+      }
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "p95 TPOT (ms)",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(vllm:time_per_output_token_seconds_bucket[1m])) by (le)) * 1000",
+          "legendFormat": "p95 TPOT"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {"unit": "ms", "thresholds": {"steps": [{"color": "green", "value": 0}, {"color": "red", "value": 100}]}}
+      }
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "Gateway Queue & KV Cache Utilization (KEDA Signals)",
+      "gridPos": {"x": 0, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "max(vllm:num_requests_waiting)", "legendFormat": "waiting_requests"},
+        {"expr": "avg(vllm:kv_cache_usage_perc) * 100", "legendFormat": "kv_cache_pct"}
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "Best-Effort Shedding vs Priority Throughput (req/s)",
+      "gridPos": {"x": 12, "y": 8, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "sum(rate(engineroom_requests_total{priority=\"critical\",status=\"200\"}[1m]))", "legendFormat": "critical_200"},
+        {"expr": "sum(rate(engineroom_requests_total{priority=\"best-effort\",status=\"429\"}[1m]))", "legendFormat": "best_effort_shed_429"}
+      ]
+    }
+  ]
+}
