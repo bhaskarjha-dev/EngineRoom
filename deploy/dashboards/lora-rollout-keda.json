@@ -1,0 +1,29 @@
+{
+  "title": "EngineRoom AdapterRollout & Error Budget Burn",
+  "uid": "engineroom-lora-rollout",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "Canary vs Baseline Weight (%)",
+      "gridPos": {"x": 0, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "max(engineroom_adapter_target_weight)", "legendFormat": "canary_weight_pct"},
+        {"expr": "max(engineroom_adapter_baseline_weight)", "legendFormat": "baseline_weight_pct"}
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "Sloth Multi-Window Burn Rates (5m & 30m)",
+      "gridPos": {"x": 12, "y": 0, "w": 12, "h": 8},
+      "targets": [
+        {"expr": "max(engineroom:slo_burn_rate_5m)", "legendFormat": "fast_burn_5m"},
+        {"expr": "max(engineroom:slo_burn_rate_30m)", "legendFormat": "slow_burn_30m"}
+      ]
+    }
+  ]
+}
