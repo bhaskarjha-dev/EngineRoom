@@ -1,0 +1,6 @@
+apiVersion: v2
+name: engineroom-platform
+description: EngineRoom Kubernetes multi-LoRA serving platform with InferencePool, llm-d gateway, KEDA, and decision-only AdapterRollout controller
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
