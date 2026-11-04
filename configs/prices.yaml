@@ -1,0 +1,106 @@
+schema_version: "1.0.0"
+effective_date: "2026-11-28"
+usd_to_inr: 85.00
+exchange_rate_source: "RBI reference rate benchmark (2026-11-28)"
+
+gpu_hourly_rates:
+  rtx-3500-ada-12gb:
+    provider: local
+    gpu_name: "NVIDIA RTX 3500 Ada Generation Laptop GPU (12 GB)"
+    # Amortized local workstation electricity + hardware depreciation baseline for $/M comparison;
+    # actual out-of-pocket cloud spend for local runs is 0 INR.
+    amortized_usd_per_hour: 0.22
+    actual_marginal_inr_per_hour: 0.00
+    vram_gb: 12
+    fp16_tflops: 34.6
+    mem_bandwidth_gbps: 384.0
+    input_cost_share: 0.25
+    output_cost_share: 0.75
+    source: "Workstation 36-month amortization + 130W power @ 8 INR/kWh"
+
+  l4-24gb-gke-g2:
+    provider: gcp
+    gpu_name: "NVIDIA L4 (24 GB, g2-standard-4)"
+    list_usd_per_hour: 0.704
+    spot_usd_per_hour: 0.211
+    actual_marginal_inr_per_hour: 59.84
+    vram_gb: 24
+    fp16_tflops: 121.0
+    mem_bandwidth_gbps: 300.0
+    input_cost_share: 0.25
+    output_cost_share: 0.75
+    source: "https://cloud.google.com/compute/gpus-pricing (g2-standard-4 + 1x L4 on-demand/spot, asia-south1/us-central1)"
+
+  l4-24gb-rented-confirm:
+    provider: rented-gpu
+    gpu_name: "NVIDIA L4 (24 GB PCIe)"
+    list_usd_per_hour: 0.65
+    actual_marginal_inr_per_hour: 55.25
+    vram_gb: 24
+    fp16_tflops: 121.0
+    mem_bandwidth_gbps: 300.0
+    input_cost_share: 0.25
+    output_cost_share: 0.75
+    source: "On-demand single-GPU L4 container hourly list rate (1h confirmation budget <= 200 INR)"
+
+hosted_apis:
+  qwen3-4b-hosted:
+    provider: hosted-open-api
+    model: "Qwen/Qwen3-4B"
+    input_per_1m_usd: 0.10
+    cached_input_per_1m_usd: 0.025
+    output_per_1m_usd: 0.30
+    source: "Public serverless open-model API list tier for 4B-class instruct endpoints (2026-11)"
+
+  qwen3-8b-hosted:
+    provider: hosted-open-api
+    model: "Qwen/Qwen3-8B"
+    input_per_1m_usd: 0.15
+    cached_input_per_1m_usd: 0.04
+    output_per_1m_usd: 0.45
+    source: "Public serverless open-model API list tier for 8B-class instruct endpoints (2026-11)"
+
+  gemini-3.5-flash-lite:
+    provider: google
+    model: "gemini-3.5-flash-lite"
+    input_per_1m_usd: 0.30
+    cached_input_per_1m_usd: 0.03
+    output_per_1m_usd: 2.50
+    source: "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite"
+
+  gemini-4-hydrogen:
+    provider: google
+    model: "gemini-4-hydrogen"
+    input_per_1m_usd: 1.50
+    cached_input_per_1m_usd: 0.075
+    output_per_1m_usd: 7.50
+    source: "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen"
+
+models:
+  Qwen/Qwen3-4B:
+    provider: engineroom
+    input_per_1m_usd: 0.04
+    cached_input_per_1m_usd: 0.01
+    output_per_1m_usd: 0.12
+    source: "Derived from EngineRoom local Ada 12 GB / L4 24 GB goodput target"
+
+  Qwen/Qwen3-0.6B:
+    provider: engineroom
+    input_per_1m_usd: 0.015
+    cached_input_per_1m_usd: 0.004
+    output_per_1m_usd: 0.045
+    source: "Derived from EngineRoom local Ada 12 GB small-model sweep"
+
+  gemini-3.5-flash-lite:
+    provider: google
+    input_per_1m_usd: 0.30
+    cached_input_per_1m_usd: 0.03
+    output_per_1m_usd: 2.50
+    source: "https://ai.google.dev/gemini-api/docs/pricing#gemini-3.5-flash-lite"
+
+  gemini-4-hydrogen:
+    provider: google
+    input_per_1m_usd: 1.50
+    cached_input_per_1m_usd: 0.075
+    output_per_1m_usd: 7.50
+    source: "https://ai.google.dev/gemini-api/docs/pricing#gemini-4-hydrogen"
