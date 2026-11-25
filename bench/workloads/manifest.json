@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_tag": "corpus-fixture-v1",
+  "generated_at": "2026-11-28T08:09:18.944938+00:00",
+  "seed": 20261128,
+  "workloads": {
+    "citeright-rag": 120,
+    "dutybound-agent": 120,
+    "smoke": 24
+  },
+  "sha256": {
+    "citeright-rag.jsonl": "93932e73a1526f98c986daa9f7d7c03aad241812ceb81e5134830fae9093e318",
+    "guidellm_citeright-rag.jsonl": "8eb05cf2800d959a02dd94ab4f89e72b9d3566eca8d01ed23311f449c9e349cb",
+    "dutybound-agent.jsonl": "b0eee410c22fe85222b99b67617f40a7d392872f5dc9df41dd709a3dad043a29",
+    "guidellm_dutybound-agent.jsonl": "6773ffae47005ef4e8908f5efbd201b8b4fdeb0dcb691068585a51114516b64b",
+    "smoke.jsonl": "a7ad82438fce7098195f0cfc0cfadedf5c756eb4cfcbcba1e17299b8ee124a8e",
+    "guidellm_smoke.jsonl": "72862f7f84163319c319fb08de348c27c5aaafa8112edc9f6c4f037ae19cc2d1"
+  },
+  "source_note": "Synthetic RBI/SEBI circular-shaped traces matching CiteRight and Dutybound token lengths"
+}
