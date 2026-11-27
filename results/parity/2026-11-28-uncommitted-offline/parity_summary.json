@@ -1,0 +1,31 @@
+{
+  "mode": "offline_fixture",
+  "results_path": "results/parity/2026-11-28-uncommitted-offline/results.json",
+  "comparisons": [
+    {
+      "arm": "bf16_aa_fixture",
+      "model_id": "offline-schema-fixture",
+      "n": 350,
+      "base_mean": 100.0,
+      "head_mean": 100.0,
+      "delta_points": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "ci_method": "paired_percentile_bootstrap",
+      "resamples": 10000,
+      "p_value": 1.0,
+      "cohens_dz": 0.0,
+      "mde_80_points": 0.0,
+      "threshold_ci_low_gt": -2.0,
+      "decision": "pass"
+    }
+  ],
+  "schema_fields": [
+    "doc_id",
+    "clause_id",
+    "effective_date",
+    "applicable_entities",
+    "obligation_summary",
+    "severity"
+  ]
+}

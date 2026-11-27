@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp": "2026-11-28T08:39:14.359730+00:00",
+  "commit_sha": "uncommitted",
+  "source_mode": "core_baseline_check",
+  "n_sampled": 40,
+  "mean_score": 100.0,
+  "min_score_threshold": 90.0,
+  "drift_detected": false,
+  "gate_action": "pass"
+}
