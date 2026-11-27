@@ -1,0 +1,8 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "simulator",
+  "timestamp": "2026-11-28T08:39:13.446667+00:00",
+  "commit_sha": "uncommitted",
+  "valid_adapter_promoted": true,
+  "bad_adapter_rolled_back": true
+}

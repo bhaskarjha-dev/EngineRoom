@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp": "2026-11-28T10:20:34.133950+00:00",
+  "commit_sha": "uncommitted",
+  "passed": 7,
+  "total": 7,
+  "tests": [
+    "TestAdapterRolloutEnvTestScenarios/1_happy_path_canary_promotion_updates_decision_configmap",
+    "TestAdapterRolloutEnvTestScenarios/2_holdout_gate_failure_triggers_immediate_rollback",
+    "TestAdapterRolloutEnvTestScenarios/3_burn_rate_breach_triggers_rollback",
+    "TestAdapterRolloutEnvTestScenarios/4_insufficient_traffic_holds_canary_step",
+    "TestAdapterRolloutEnvTestScenarios/5_prometheus_outage_holds_without_blind_promotion",
+    "TestAdapterRolloutEnvTestScenarios/6_controller_restart_resumes_idempotently_and_7_finalizer_cleans_up",
+    "TestHTTPClientsAndDecisionOnlyBoundary"
+  ],
+  "kubebuilder_assets": "1.37.0-linux-amd64"
+}
