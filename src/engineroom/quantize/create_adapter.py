@@ -26,9 +26,15 @@ def create_standin_adapters(
     lora_alpha: int = 32,
 ) -> dict[str, Any]:
     """Create deterministic standalone PEFT LoRA adapters (valid + bad-adapter-canary)."""
+    import importlib
+
     import torch
-    from peft import LoraConfig, TaskType, get_peft_model
     from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    peft: Any = importlib.import_module("peft")
+    LoraConfig = peft.LoraConfig
+    TaskType = peft.TaskType
+    get_peft_model = peft.get_peft_model
 
     out_root.mkdir(parents=True, exist_ok=True)
     tokenizer: Any = AutoTokenizer.from_pretrained(base_model, trust_remote_code=False)
@@ -85,9 +91,13 @@ def merge_adapter_weights(
     output_dir: Path | None = None,
 ) -> dict[str, Any]:
     """Merge a PEFT LoRA adapter into base weights for the AC3 adapter-vs-merged ablation."""
+    import importlib
+
     import torch
-    from peft import PeftModel
     from transformers import AutoModelForCausalLM, AutoTokenizer
+
+    peft: Any = importlib.import_module("peft")
+    PeftModel = peft.PeftModel
 
     dest = output_dir or Path("checkpoints") / f"{base_model.replace('/', '--')}-merged-lora"
     dest.mkdir(parents=True, exist_ok=True)
@@ -95,8 +105,8 @@ def merge_adapter_weights(
     base = AutoModelForCausalLM.from_pretrained(
         base_model, dtype=torch.bfloat16, device_map="cpu", trust_remote_code=False
     )
-    peft_model = PeftModel.from_pretrained(base, str(adapter_dir))
-    merged = peft_model.merge_and_unload()  # type: ignore[operator]
+    peft_model: Any = PeftModel.from_pretrained(base, str(adapter_dir))
+    merged = peft_model.merge_and_unload()
     merged.save_pretrained(str(dest), safe_serialization=True)
     tokenizer.save_pretrained(str(dest))
     meta = {
