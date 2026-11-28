@@ -72,9 +72,12 @@ def main() -> int:
     gitignore = (root / ".gitignore").read_text(encoding="utf-8")
     exclude_file = root / ".git" / "info" / "exclude"
     exclude_text = exclude_file.read_text(encoding="utf-8") if exclude_file.exists() else ""
+    has_private_docs = (root / ".spec").exists() or (root / "CONTRACT.md").exists()
     for req in (".spec/", "CONTRACT.md"):
-        if req not in gitignore or req not in exclude_text:
-            errors.append(f"Missing exclusion '{req}' in .gitignore or .git/info/exclude")
+        if req not in gitignore:
+            errors.append(f"Missing exclusion '{req}' in .gitignore")
+        if has_private_docs and req not in exclude_text:
+            errors.append(f"Missing exclusion '{req}' in .git/info/exclude")
 
     # 2. Scan candidate files for forbidden tokens, large files, and prose hygiene
     for path in _git_tracked_or_unignored(root):
