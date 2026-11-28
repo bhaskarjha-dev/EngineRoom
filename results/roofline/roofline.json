@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-11-28T08:10:18.817749+00:00",
+  "hardware": {
+    "ada_12gb": {
+      "gpu_profile": "rtx-3500-ada-12gb",
+      "gpu_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU (12 GB)",
+      "datasheet_fp16_tflops": 34.6,
+      "datasheet_bandwidth_gbps": 384.0,
+      "ridge_point_flops_per_byte": 90.1,
+      "measured_cuda": true,
+      "measured_fp16_tflops": 56.22,
+      "measured_bandwidth_gbps": 282.88,
+      "profiler_note": "Empirical CUDA BF16 GEMM + D2D bandwidth microbenchmark on RTX 3500 Ada (SM 8.9)",
+      "cuda_device_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+      "cuda_vram_gb": 11.99,
+      "sm_count": 40,
+      "measured_ridge_point": 198.74
+    },
+    "l4_24gb": {
+      "gpu_profile": "l4-24gb-rented-confirm",
+      "gpu_name": "NVIDIA L4 (24 GB PCIe)",
+      "datasheet_fp16_tflops": 121.0,
+      "datasheet_bandwidth_gbps": 300.0,
+      "ridge_point_flops_per_byte": 403.33,
+      "measured_cuda": false,
+      "profiler_note": "Modeled from NVIDIA L4 datasheet (pending 1h confirmation run)"
+    }
+  },
+  "points": []
+}
