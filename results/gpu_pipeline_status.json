@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "checked_at": "2026-11-28T10:19:32.561960+00:00",
+  "gpu": {
+    "available": true,
+    "gpu_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+    "total_mb": 12282,
+    "free_mb": 11017,
+    "util_pct": 34,
+    "temp_c": 62
+  },
+  "runtimes": {
+    "vllm": "/home/aiu/.venvs/engineroom-vllm/bin/python",
+    "quant": "/home/aiu/.venvs/engineroom-quant/bin/python",
+    "sglang": "/home/aiu/.venvs/engineroom-sglang/bin/python"
+  },
+  "artifacts": {
+    "data": true,
+    "fp8": true,
+    "awq": true,
+    "merged_lora": true,
+    "adapters": true
+  },
+  "smoke": {
+    "status": "pending",
+    "detail": null
+  },
+  "live_parity": "pending",
+  "studies": {
+    "bench/configs/study_vllm_qwen3_4b_fp8_citeright.yaml": "pending",
+    "bench/configs/study_vllm_qwen3_4b_awq_citeright.yaml": "pending",
+    "bench/configs/study_vllm_qwen3_4b_bf16_citeright.yaml": "pending",
+    "bench/configs/study_vllm_qwen3_4b_fp8_dutybound.yaml": "pending",
+    "bench/configs/study_sglang_qwen3_4b_fp8_citeright.yaml": "pending",
+    "bench/configs/study_sglang_qwen3_4b_fp8_dutybound.yaml": "pending"
+  },
+  "ablations": {
+    "bench/configs/ablations/prefix_caching.yaml": "pending",
+    "bench/configs/ablations/schema_decoding.yaml": "pending",
+    "bench/configs/ablations/merged_weights_bf16.yaml": "pending",
+    "bench/configs/ablations/adapter_vs_merged.yaml": "pending",
+    "bench/configs/ablations/speculative_decoding.yaml": "pending"
+  },
+  "roofline_measured_cuda": true,
+  "envtest_summary_exists": true,
+  "next_pending_actions": [
+    "scripts/run_gpu_study.py --phase smoke",
+    "scripts/run_gpu_study.py --phase parity",
+    "scripts/run_gpu_study.py --phase studies",
+    "scripts/run_gpu_study.py --phase ablations"
+  ]
+}
