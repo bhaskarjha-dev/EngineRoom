@@ -188,12 +188,18 @@ def generate_roofline_report(
     summaries: list[dict[str, Any]] = [latest_summaries[k] for k in sorted(latest_summaries)]
 
     points = compute_workload_roofline_points(summaries, ada_bounds)
-    report = {
+    ncu_file = out_dir / "ncu_kernels.json"
+    ncu_data: dict[str, Any] | None = (
+        json.loads(ncu_file.read_text(encoding="utf-8")) if ncu_file.exists() else None
+    )
+    report: dict[str, Any] = {
         "schema_version": "1.0.0",
         "generated_at": datetime.now(UTC).isoformat(),
         "hardware": {"ada_12gb": ada_bounds, "l4_24gb": l4_bounds},
         "points": points,
     }
+    if ncu_data is not None:
+        report["ncu_kernels"] = ncu_data
     (out_dir / "roofline.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     lines = [
@@ -219,6 +225,34 @@ def generate_roofline_report(
         )
     if not points:
         lines.append("| pending | - | - | - | 0.0 | 0.00 | 0.0 |")
+    if ncu_data and ncu_data.get("kernels"):
+        lines.extend(
+            [
+                "",
+                f"## Nsight Compute Kernel Profile ({ncu_data.get('tool', 'ncu')})",
+                "",
+                "| Phase / Shape | Kernel | Duration (us) | SM % Peak | Tensor Pipe % | DRAM % Peak |",
+                "|---|---|---:|---:|---:|---:|",
+            ]
+        )
+        for k in ncu_data["kernels"]:
+            m = k.get("metrics", {})
+            dur = float(m.get("gpu__time_duration.sum", {}).get("value", 0.0))
+            sm = float(
+                m.get("sm__throughput.avg.pct_of_peak_sustained_elapsed", {}).get("value", 0.0)
+            )
+            tensor = float(
+                m.get("sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed", {}).get(
+                    "value", 0.0
+                )
+            )
+            dram = float(
+                m.get("dram__throughput.avg.pct_of_peak_sustained_elapsed", {}).get("value", 0.0)
+            )
+            lines.append(
+                f"| {k.get('label', k.get('range', ''))} | `{k.get('kernel', '')}` | "
+                f"{dur:.2f} | {sm:.2f}% | {tensor:.2f}% | {dram:.2f}% |"
+            )
     doc_path.parent.mkdir(parents=True, exist_ok=True)
     doc_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return report

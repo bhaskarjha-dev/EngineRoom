@@ -58,7 +58,7 @@ async def _query_openai_compat(
             f"{base_url.rstrip('/')}/chat/completions",
             json=payload,
             headers={"Authorization": f"Bearer {os.getenv('ENGINE_API_KEY', 'engineroom-local')}"},
-            timeout=60.0,
+            timeout=120.0,
         )
         resp.raise_for_status()
         data = resp.json()
@@ -234,6 +234,8 @@ def run_nightly_drift_check(
     *,
     dataset_path: Path = Path("eval/cases/cases_core.jsonl"),
     sampled_traces_path: Path | None = None,
+    base_url: str | None = None,
+    model: str = "Qwen/Qwen3-4B-FP8",
     min_score_threshold: float = 90.0,
     out_dir: Path | None = None,
 ) -> dict[str, Any]:
@@ -244,10 +246,32 @@ def run_nightly_drift_check(
     target_dir = out_dir or Path("results/drift") / f"{stamp}-{commit_sha}"
     target_dir.mkdir(parents=True, exist_ok=True)
 
-    # Check if real sampled predictions exist (either passed or latest parity run), else core baseline
-    if sampled_traces_path and sampled_traces_path.exists():
+    default_traces = Path("eval/traces/sampled_core_traces.json")
+    preds: dict[str, str]
+    if base_url:
+        preds = asyncio.run(
+            evaluate_endpoint_on_cases(
+                cases=cases,
+                base_url=base_url,
+                model=model,
+                concurrency=8,
+            )
+        )
+        source_mode = "sampled_traces"
+        (target_dir / "sampled_traces.json").write_text(
+            json.dumps(preds, indent=2), encoding="utf-8"
+        )
+    elif sampled_traces_path and sampled_traces_path.exists():
         preds = json.loads(sampled_traces_path.read_text(encoding="utf-8"))
         source_mode = "sampled_traces"
+    elif default_traces.exists():
+        loaded = json.loads(default_traces.read_text(encoding="utf-8"))
+        if all(c.id in loaded for c in cases):
+            preds = {c.id: loaded[c.id] for c in cases}
+            source_mode = "sampled_traces"
+        else:
+            preds = {c.id: json.dumps(c.target) for c in cases}
+            source_mode = "core_baseline_check"
     else:
         preds = {c.id: json.dumps(c.target) for c in cases}
         source_mode = "core_baseline_check"
@@ -260,6 +284,7 @@ def run_nightly_drift_check(
         "timestamp": datetime.now(UTC).isoformat(),
         "commit_sha": commit_sha,
         "source_mode": source_mode,
+        "model": model if source_mode == "sampled_traces" else "baseline",
         "n_sampled": len(cases),
         "mean_score": mean_score,
         "min_score_threshold": min_score_threshold,

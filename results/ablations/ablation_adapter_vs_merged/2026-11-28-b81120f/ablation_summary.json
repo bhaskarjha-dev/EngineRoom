@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "ablation_name": "ablation_adapter_vs_merged",
+  "control_arm": "merged_weights_bf16",
+  "mode": "measured",
+  "date": "2026-11-28",
+  "commit_sha": "b81120f",
+  "config_path": "bench/configs/ablations/adapter_vs_merged.yaml",
+  "model_id": "Qwen/Qwen3-4B",
+  "hardware": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+  "repeats": 3,
+  "treatment_goodput_tok_s": 295.84,
+  "control_goodput_tok_s": 309.78,
+  "goodput_delta_tok_s": -13.94,
+  "ttft_p95_delta_ms": 86.55,
+  "tpot_p95_delta_ms": 6.36
+}

@@ -1,0 +1,620 @@
+W1128 14:59:04.401000 5793 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1128 14:59:04.402000 5793 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1128 14:59:04.403000 5793 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+/root/.venvs/engineroom-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py:24: DeprecationWarning: `vllm.entrypoints.openai.api_server` is deprecated and will likely be unsupported in a future version. Use the corresponding function from `vllm.entrypoints.launchers` instead.
+  warnings.warn(
+/root/.venvs/engineroom-vllm/lib/python3.13/site-packages/vllm/entrypoints/openai/api_server.py:51: DeprecationWarning: The `python -m vllm.entrypoints.openai.api_server` command is deprecated and may be removed in a future release. Please use `vllm serve` instead.
+  warnings.warn(
+(APIServer pid=5793) INFO 11-28 14:59:10 [startup.py:38] 
+(APIServer pid=5793) INFO 11-28 14:59:10 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=5793) INFO 11-28 14:59:10 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.34.0
+(APIServer pid=5793) INFO 11-28 14:59:10 [startup.py:38]   █▄█▀ █     █     █     █  model   checkpoints/Qwen--Qwen3-4B-fp8
+(APIServer pid=5793) INFO 11-28 14:59:10 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=5793) INFO 11-28 14:59:10 [startup.py:38] 
+(APIServer pid=5793) INFO 11-28 14:59:10 [startup.py:96] non-default args: {'host': '127.0.0.1', 'model': 'checkpoints/Qwen--Qwen3-4B-fp8', 'dtype': 'bfloat16', 'max_model_len': 2048, 'served_model_name': ['Qwen/Qwen3-4B'], 'gpu_memory_utilization': 0.85}
+(APIServer pid=5793) INFO 11-28 14:59:10 [model.py:761] Resolved architecture: Qwen3ForCausalLM
+(APIServer pid=5793) INFO 11-28 14:59:10 [model.py:2214] Using max model len 2048
+(APIServer pid=5793) WARNING 11-28 14:59:10 [flashinfer.py:107] FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(APIServer pid=5793) INFO 11-28 14:59:11 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=5793) INFO 11-28 14:59:13 [numa_utils.py:575] Automatic NUMA binding unavailable on this host; starting unbound. Enable debug logging for the skip reason.
+W1128 14:59:14.772000 5898 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1128 14:59:14.775000 5898 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1128 14:59:14.776000 5898 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+FlashInfer kernels are disabled: flashinfer-cubin is not installed and nvcc (CUDA_HOME, CUDA_PATH, PATH or /usr/local/cuda) or ninja (PATH) is missing. Set CUDA_HOME to a CUDA toolkit and put ninja on PATH, or run `vllm download-kernels`.
+(EngineCore pid=5898) INFO 11-28 14:59:21 [core.py:153] Initializing a V1 LLM engine (v0.34.0) with config: model='checkpoints/Qwen--Qwen3-4B-fp8', speculative_config=None, tokenizer='checkpoints/Qwen--Qwen3-4B-fp8', skip_tokenizer_init=False, tokenizer_mode=auto, revision=None, tokenizer_revision=None, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=2048, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=compressed-tensors, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=Qwen/Qwen3-4B, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::zaya_cca', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::step5_csa_attention', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_token_budget': 5120, 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'use_breakable_cudagraph': False, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'prefill_cudagraph_capture_token_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'max_prefill_cudagraph_capture_tokens': 512, 'decode_cudagraph_capture_request_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256], 'max_decode_cudagraph_capture_requests': 256, 'max_decode_cudagraph_capture_tokens': None, 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_rocm_aiter_gemm_warmup=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None, rdna_hybrid_w4a16_prefill_dequant='disable')
+(EngineCore pid=5898) INFO 11-28 14:59:22 [parallel_state.py:1935] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_0b71f8fa68d3406a9d0af3c855c6c4cc backend=nccl
+(EngineCore pid=5898) INFO 11-28 14:59:22 [parallel_state.py:2394] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=5898) INFO 11-28 14:59:23 [cuda.py:237] NVIDIA Confidential Computing not detected: NVML failed: NVMLError_NotSupported(3)
+(EngineCore pid=5898) WARNING 11-28 14:59:23 [buffer_utils.py:69] Pinned host memory is not available on this platform; UVA buffers fall back to pageable host memory with explicit host-to-device copies.
+(EngineCore pid=5898) INFO 11-28 14:59:23 [model_runner.py:412] Loading model from scratch...
+(EngineCore pid=5898) INFO 11-28 14:59:23 [__init__.py:818] Selected CutlassFP8ScaledMMLinearKernel for CompressedTensorsW8A8Fp8
+(EngineCore pid=5898) INFO 11-28 14:59:24 [cuda.py:549] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=5898) INFO 11-28 14:59:24 [flash_attn.py:1131] Using FlashAttention version 2
+(EngineCore pid=5898) INFO 11-28 14:59:24 [base_loader.py:95] Initializing model took 0.928416 seconds
+(EngineCore pid=5898) INFO 11-28 14:59:24 [weight_utils.py:1154] Filesystem type for checkpoints: 9P. Checkpoint size: 4.11 GiB. Available RAM: 27.66 GiB.
+(EngineCore pid=5898) INFO 11-28 14:59:24 [weight_utils.py:1177] Auto-prefetch is disabled because the filesystem (9P) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:23<00:00, 23.75s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:23<00:00, 23.75s/it]
+
+(EngineCore pid=5898) INFO 11-28 14:59:48 [default_loader.py:543] Loading weights took 23.92 seconds
+(EngineCore pid=5898) INFO 11-28 14:59:49 [model_runner.py:441] Model loading took 4.18 GiB memory and 26.297385 seconds
+(EngineCore pid=5898) WARNING 11-28 14:59:49 [topk_topp_sampler.py:126] FlashInfer top-p/top-k sampling unavailable: FlashInfer kernels are disabled; falling back. Set VLLM_USE_FLASHINFER_SAMPLER=0 to silence.
+(EngineCore pid=5898) INFO 11-28 14:59:49 [torch_utils.py:301] Reducing Torch threads from 16 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=5898) INFO 11-28 14:59:49 [utils.py:419] Using LBNHC KV cache layout.
+(EngineCore pid=5898) INFO 11-28 14:59:50 [monitor.py:40] [backbone] Starting torch.compile
+(EngineCore pid=5898) INFO 11-28 15:00:09 [backends.py:1110] [backbone] Using cache directory: /root/.cache/vllm/torch_compile_cache/dec6fd83b9/rank_0_0/backbone for vLLM's torch.compile
+(EngineCore pid=5898) INFO 11-28 15:00:09 [backends.py:1167] [backbone] Dynamo bytecode transform time: 19.31 s
+(EngineCore pid=5898) INFO 11-28 15:00:19 [backends.py:421] [backbone] Compiling a graph for compile range (1, 2048) takes 8.80 s
+(EngineCore pid=5898) INFO 11-28 15:00:26 [backends.py:952] collected artifacts: 37 entries, 3 artifacts, 7929076 bytes total
+(EngineCore pid=5898) INFO 11-28 15:00:26 [decorators.py:752] [backbone] saved AOT compiled function to /root/.cache/vllm/torch_compile_cache/torch_aot_compile/e50fa000c36ac6345626e274c3e8ab95d2646ceeed74b07f54d54cc0a9fb701c/rank_0_0/model
+(EngineCore pid=5898) INFO 11-28 15:00:26 [monitor.py:62] [backbone] torch.compile took 36.01 s in total
+(EngineCore pid=5898) INFO 11-28 15:00:26 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.44 s
+(EngineCore pid=5898) INFO 11-28 15:00:32 [gpu_worker.py:795] Available KV cache memory: 5.04 GiB
+(EngineCore pid=5898) INFO 11-28 15:00:32 [kernel_warmup.py:294] JIT kernel warmup starting.
+(EngineCore pid=5898) INFO 11-28 15:00:32 [kernel_warmup.py:304] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:07,  6.96it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:09,  5.41it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:08,  5.88it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:08,  5.74it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:07,  6.30it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:00<00:06,  6.67it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:06,  6.95it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:06,  7.02it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:06,  6.33it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:01<00:06,  6.80it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:05,  7.12it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:01<00:05,  7.24it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:01<00:05,  7.41it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:02<00:04,  7.59it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:04,  7.46it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:02<00:04,  7.58it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:02<00:03,  9.76it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:02<00:02, 11.17it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:02<00:02, 12.24it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:02<00:02, 12.95it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:03<00:01, 13.37it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:03<00:01, 12.23it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:03<00:01, 12.91it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:03<00:01, 13.57it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:03<00:01, 13.78it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:03<00:01, 14.20it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:03<00:00, 14.58it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:04<00:00, 14.67it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:04<00:00, 14.67it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:04<00:00, 15.15it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:04<00:00, 15.31it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:04<00:00, 15.33it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:04<00:00, 15.41it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:04<00:00, 10.83it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   9%|▊         | 3/35 [00:00<00:01, 22.54it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 25.02it/s]Capturing CUDA graphs (FULL):  26%|██▌       | 9/35 [00:00<00:01, 25.77it/s]Capturing CUDA graphs (FULL):  34%|███▍      | 12/35 [00:00<00:00, 26.39it/s]Capturing CUDA graphs (FULL):  43%|████▎     | 15/35 [00:00<00:00, 27.22it/s]Capturing CUDA graphs (FULL):  54%|█████▍    | 19/35 [00:00<00:00, 28.90it/s]Capturing CUDA graphs (FULL):  66%|██████▌   | 23/35 [00:00<00:00, 30.30it/s]Capturing CUDA graphs (FULL):  77%|███████▋  | 27/35 [00:00<00:00, 30.77it/s]Capturing CUDA graphs (FULL):  89%|████████▊ | 31/35 [00:01<00:00, 31.65it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 32.79it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 29.78it/s]
+(EngineCore pid=5898) INFO 11-28 15:00:46 [model_runner.py:1216] Graph capturing finished in 7 secs, took 0.53 GiB
+(EngineCore pid=5898) INFO 11-28 15:00:46 [gpu_worker.py:1175] Free memory on device (10.8/11.99 GiB) on startup. Desired GPU memory utilization is (0.85, 10.19 GiB). Actual usage is 4.43 GiB for consumed memory (weights + non-torch), 0.73 GiB for peak activation, and 0.53 GiB for CUDAGraph memory. Replace gpu_memory_utilization config with `--kv-cache-memory=4687416423` (4.37 GiB) to fit into requested memory, or `--kv-cache-memory=5333050880` (4.97 GiB) to fully utilize gpu memory. Current kv cache memory in use is 5.04 GiB.
+(EngineCore pid=5898) INFO 11-28 15:00:46 [jit_monitor.py:87] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=5898) INFO 11-28 15:00:47 [extensible_kv_cache.py:693] Memory after warmup: 5.77 GiB free, 0.07 GiB committed to the KV cache, 0.73 GiB kept for transient activations (0.73 GiB allocated at peak, 0.51 GiB of torch reservation growth); 464 KV cache blocks (4.08 GiB) fit within the requested 10.19 GiB. Torch may reserve up to 5.72 GiB.
+(EngineCore pid=5898) INFO 11-28 15:00:47 [kv_cache_utils.py:1168] GPU KV cache size: 29,696 tokens, Maximum concurrency for 2,048 tokens per request: 14.50x
+(EngineCore pid=5898) INFO 11-28 15:00:47 [extensible_kv_cache.py:536] Extended KV cache to 464 blocks (4.08 GiB).
+(EngineCore pid=5898) INFO 11-28 15:00:47 [core.py:451] init engine (profile, create kv cache, warmup model) took 57.44 s (compilation: 36.01 s)
+(EngineCore pid=5898) INFO 11-28 15:00:47 [kernel.py:517] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=5793) INFO 11-28 15:00:47 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=5793) WARNING 11-28 15:00:47 [api_router.py:33] LoRA dynamic loading & unloading is enabled in the API server. This should ONLY be used for local development!
+(APIServer pid=5793) INFO 11-28 15:00:47 [factories.py:105] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=5793) INFO 11-28 15:00:48 [hf.py:743] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=5793) WARNING 11-28 15:00:48 [model.py:1931] Default vLLM sampling parameters have been overridden by the model's `generation_config.json`: `{'temperature': 0.6, 'top_k': 20, 'top_p': 0.95}`. If this is not intended, please relaunch vLLM instance with `--generation-config vllm`.
+(APIServer pid=5793) INFO 11-28 15:00:48 [entry.py:139] Starting vLLM server on http://127.0.0.1:8000
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:188] Available routes are:
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /docs, Methods: GET, HEAD
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /load, Methods: GET
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /health, Methods: GET
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /metrics, Methods: GET
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/load_lora_adapter, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/unload_lora_adapter, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /tokenize, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /detokenize, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/models, Methods: GET
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /ping, Methods: GET
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /ping, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /invocations, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/responses, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/completions, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/messages, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /generative_scoring, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/messages/render, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/completions/render, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/responses/render, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /adapters, Methods: POST
+(APIServer pid=5793) INFO 11-28 15:00:48 [launcher.py:197] Route: /adapters/{adapter_name}, Methods: DELETE
+INFO:     Started server process [5793]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:55658 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55672 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55676 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55692 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55706 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55720 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51300 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51312 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51322 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51326 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51342 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51354 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51364 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51368 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51382 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51384 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51394 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51394 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:00:59 [loggers.py:335] Engine 000: Avg prompt throughput: 311.5 tokens/s, Avg generation throughput: 9.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.7%, Prefix cache hit rate: 44.7%
+INFO:     127.0.0.1:51312 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51322 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51398 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52190 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52214 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52230 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52244 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52256 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52270 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:01:09 [loggers.py:335] Engine 000: Avg prompt throughput: 338.8 tokens/s, Avg generation throughput: 156.8 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 8.4%, Prefix cache hit rate: 56.5%
+INFO:     127.0.0.1:52278 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52280 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46092 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46106 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46118 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46132 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46136 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46146 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:01:19 [loggers.py:335] Engine 000: Avg prompt throughput: 608.0 tokens/s, Avg generation throughput: 143.0 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.0%, Prefix cache hit rate: 49.8%
+INFO:     127.0.0.1:46150 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46162 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59284 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:01:29 [loggers.py:335] Engine 000: Avg prompt throughput: 170.8 tokens/s, Avg generation throughput: 50.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 48.8%
+INFO:     127.0.0.1:59286 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59302 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59316 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59320 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59336 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59352 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59364 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59366 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59368 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59374 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59374 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59286 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59302 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59316 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59320 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59336 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59352 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33162 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33172 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33178 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33210 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:01:39 [loggers.py:335] Engine 000: Avg prompt throughput: 64.6 tokens/s, Avg generation throughput: 215.9 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 13.8%, Prefix cache hit rate: 65.4%
+INFO:     127.0.0.1:33248 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33262 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33290 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51954 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51966 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51972 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:01:49 [loggers.py:335] Engine 000: Avg prompt throughput: 30.9 tokens/s, Avg generation throughput: 135.1 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 69.9%
+INFO:     127.0.0.1:51982 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51984 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51990 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52000 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52016 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52032 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52048 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52052 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52062 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52074 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52074 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51982 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51984 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51990 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52000 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52016 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52032 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52048 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52052 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52062 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60154 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60162 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60168 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60174 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60186 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60202 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60212 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60214 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60228 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60238 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:01:59 [loggers.py:335] Engine 000: Avg prompt throughput: 95.5 tokens/s, Avg generation throughput: 335.8 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 8.0%, Prefix cache hit rate: 77.9%
+INFO:     127.0.0.1:36674 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36682 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36698 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36712 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36714 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36730 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36742 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36758 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36772 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36782 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36792 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36682 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36698 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36712 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36714 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36730 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36742 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36758 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36772 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:02:09 [loggers.py:335] Engine 000: Avg prompt throughput: 32.2 tokens/s, Avg generation throughput: 55.5 tokens/s, Running: 9 reqs, Waiting: 0 reqs, GPU KV cache usage: 21.2%, Prefix cache hit rate: 79.8%
+INFO:     127.0.0.1:36782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36798 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36800 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36802 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36804 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36816 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36824 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36828 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36832 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36840 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36848 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36858 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36876 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:36892 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39920 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:02:19 [loggers.py:335] Engine 000: Avg prompt throughput: 63.3 tokens/s, Avg generation throughput: 310.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 82.2%
+INFO:     127.0.0.1:39922 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39934 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39948 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39958 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39968 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39970 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39974 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39978 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39994 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40000 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:40000 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39922 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39934 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38962 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38974 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38990 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:38996 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:02:29 [loggers.py:335] Engine 000: Avg prompt throughput: 27.0 tokens/s, Avg generation throughput: 97.8 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 6.5%, Prefix cache hit rate: 83.1%
+INFO:     127.0.0.1:39004 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39006 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39020 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51402 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51408 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51426 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51446 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51460 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:02:39 [loggers.py:335] Engine 000: Avg prompt throughput: 39.8 tokens/s, Avg generation throughput: 152.6 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.6%, Prefix cache hit rate: 84.2%
+INFO:     127.0.0.1:51474 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51480 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51484 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47798 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47806 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47820 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:02:49 [loggers.py:335] Engine 000: Avg prompt throughput: 28.7 tokens/s, Avg generation throughput: 100.6 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 84.8%
+INFO:     127.0.0.1:47830 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48612 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48616 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48626 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48628 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48644 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48660 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48676 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48680 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48694 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48698 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48612 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48626 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48644 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48660 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48676 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48712 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48718 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:02:59 [loggers.py:335] Engine 000: Avg prompt throughput: 32.2 tokens/s, Avg generation throughput: 98.8 tokens/s, Running: 5 reqs, Waiting: 0 reqs, GPU KV cache usage: 12.7%, Prefix cache hit rate: 85.6%
+INFO:     127.0.0.1:48722 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48736 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48752 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48756 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48762 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39868 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39872 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39882 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39888 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39902 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39918 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39926 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39942 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39944 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:39952 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:03:09 [loggers.py:335] Engine 000: Avg prompt throughput: 63.3 tokens/s, Avg generation throughput: 252.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 86.6%
+INFO:     127.0.0.1:35132 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35142 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35144 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35152 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35164 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35172 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35180 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35188 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35200 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35210 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35210 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35144 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35152 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35164 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35172 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35180 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35188 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35238 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:03:19 [loggers.py:335] Engine 000: Avg prompt throughput: 49.4 tokens/s, Avg generation throughput: 121.0 tokens/s, Running: 11 reqs, Waiting: 0 reqs, GPU KV cache usage: 27.2%, Prefix cache hit rate: 87.3%
+INFO:     127.0.0.1:35242 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35246 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35250 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35264 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35288 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35290 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35302 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35304 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35318 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35332 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55062 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:03:29 [loggers.py:335] Engine 000: Avg prompt throughput: 46.1 tokens/s, Avg generation throughput: 230.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 87.9%
+INFO:     127.0.0.1:55072 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55078 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55086 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55096 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55102 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55110 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55116 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55120 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55122 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55126 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55072 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55078 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55102 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55110 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55116 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55120 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55122 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53200 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53202 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53206 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53210 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53216 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53234 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53246 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53264 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53268 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53274 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53276 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:03:39 [loggers.py:335] Engine 000: Avg prompt throughput: 95.5 tokens/s, Avg generation throughput: 351.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 88.8%
+INFO:     127.0.0.1:53280 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47002 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47008 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47010 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47018 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47034 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47046 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47052 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47056 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47068 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47070 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47070 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47002 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47008 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47082 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:03:49 [loggers.py:335] Engine 000: Avg prompt throughput: 14.8 tokens/s, Avg generation throughput: 46.9 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 8.4%, Prefix cache hit rate: 89.0%
+INFO:     127.0.0.1:47094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47100 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:47112 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43400 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43414 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43420 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43424 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43432 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43438 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43440 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:03:59 [loggers.py:335] Engine 000: Avg prompt throughput: 40.5 tokens/s, Avg generation throughput: 158.0 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 9.1%, Prefix cache hit rate: 89.3%
+INFO:     127.0.0.1:43454 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43464 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43480 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56464 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56472 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56486 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56496 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56510 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56526 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56538 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:04:09 [loggers.py:335] Engine 000: Avg prompt throughput: 40.1 tokens/s, Avg generation throughput: 127.3 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.6%, Prefix cache hit rate: 89.6%
+INFO:     127.0.0.1:43242 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43254 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43258 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43266 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43280 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43294 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43308 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43318 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43330 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43344 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43360 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43360 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:04:19 [loggers.py:335] Engine 000: Avg prompt throughput: 5.5 tokens/s, Avg generation throughput: 22.6 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.6%, Prefix cache hit rate: 89.7%
+INFO:     127.0.0.1:43258 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43266 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43280 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43294 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:43308 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48108 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48116 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48142 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48148 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48176 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48188 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48198 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48208 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48224 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48232 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48236 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48252 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:04:29 [loggers.py:335] Engine 000: Avg prompt throughput: 84.2 tokens/s, Avg generation throughput: 298.4 tokens/s, Running: 3 reqs, Waiting: 0 reqs, GPU KV cache usage: 8.4%, Prefix cache hit rate: 90.2%
+INFO:     127.0.0.1:48266 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:48268 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58690 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58692 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58702 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58712 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58714 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58728 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58730 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58744 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58758 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58774 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58782 - "GET /health HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:04:39 [loggers.py:335] Engine 000: Avg prompt throughput: 5.8 tokens/s, Avg generation throughput: 48.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.2%
+INFO:     127.0.0.1:58782 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58692 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58702 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58712 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58714 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58728 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58730 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58744 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58758 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58774 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35092 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35094 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35098 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35102 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35118 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35130 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35140 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35150 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35156 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35158 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35168 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35170 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:35178 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:04:49 [loggers.py:335] Engine 000: Avg prompt throughput: 95.5 tokens/s, Avg generation throughput: 351.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 90.7%
+INFO:     127.0.0.1:50152 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50164 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50166 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50182 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50192 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50194 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50204 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50208 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50218 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50234 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50244 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50244 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50164 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50166 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50182 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50192 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50194 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50204 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50208 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50218 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50234 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50252 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50254 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50264 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50268 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50274 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50290 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50296 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50308 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50310 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50324 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50326 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50330 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50336 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50346 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:04:59 [loggers.py:335] Engine 000: Avg prompt throughput: 91.2 tokens/s, Avg generation throughput: 222.7 tokens/s, Running: 18 reqs, Waiting: 0 reqs, GPU KV cache usage: 45.1%, Prefix cache hit rate: 91.1%
+INFO:     127.0.0.1:52650 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:05:09 [loggers.py:335] Engine 000: Avg prompt throughput: 4.3 tokens/s, Avg generation throughput: 128.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 91.2%
+INFO:     127.0.0.1:52656 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44998 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44998 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45010 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45022 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45024 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45028 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45040 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45046 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45062 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45076 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45086 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45096 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44998 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45010 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45018 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45022 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45024 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=5793) INFO 11-28 15:05:16 [launcher.py:256] [shutdown] API server: shutdown triggered
+(APIServer pid=5793) INFO 11-28 15:05:16 [launcher.py:269] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=5793) INFO 11-28 15:05:16 [core_client.py:822] [shutdown] MPClient: start timeout=0s
+(APIServer pid=5793) INFO 11-28 15:05:16 [core_client.py:824] [shutdown] MPClient: stopping engine manager
+(APIServer pid=5793) INFO 11-28 15:05:16 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=5793) WARNING 11-28 15:05:16 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(EngineCore pid=5898) INFO 11-28 15:05:16 [core.py:1698] [shutdown] EngineCore: trigger received signal=SIGTERM
+(APIServer pid=5793) WARNING 11-28 15:05:16 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 5898
+(EngineCore pid=5898) INFO 11-28 15:05:16 [core.py:1889] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=5898) INFO 11-28 15:05:16 [core.py:1920] [shutdown] EngineCore: request processing complete; starting resource teardown
+(APIServer pid=5793) INFO 11-28 15:05:16 [core_client.py:826] [shutdown] MPClient: engine manager stopped
+(APIServer pid=5793) INFO 11-28 15:05:16 [core_client.py:827] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=5793) INFO 11-28 15:05:16 [core_client.py:829] [shutdown] MPClient: complete
+(APIServer pid=5793) ERROR 11-28 15:05:16 [async_llm.py:957] AsyncLLM output_handler failed.
+(APIServer pid=5793) ERROR 11-28 15:05:16 [async_llm.py:957] Traceback (most recent call last):
+(APIServer pid=5793) ERROR 11-28 15:05:16 [async_llm.py:957]   File "/root/.venvs/engineroom-vllm/lib/python3.13/site-packages/vllm/v1/engine/async_llm.py", line 894, in output_handler
+(APIServer pid=5793) ERROR 11-28 15:05:16 [async_llm.py:957]     outputs = await engine_core.get_output_async()
+(APIServer pid=5793) ERROR 11-28 15:05:16 [async_llm.py:957]               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=5793) ERROR 11-28 15:05:16 [async_llm.py:957]   File "/root/.venvs/engineroom-vllm/lib/python3.13/site-packages/vllm/v1/engine/core_client.py", line 1310, in get_output_async
+(APIServer pid=5793) ERROR 11-28 15:05:16 [async_llm.py:957]     raise self._format_exception(outputs) from None
+(APIServer pid=5793) ERROR 11-28 15:05:16 [async_llm.py:957] vllm.v1.engine.exceptions.EngineDeadError: EngineCore encountered an issue. See stack trace (above) for the root cause.
+(APIServer pid=5793) INFO 11-28 15:05:16 [launcher.py:278] [shutdown] API server: engine client stopped
+(APIServer pid=5793) INFO 11-28 15:05:16 [launcher.py:281] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=5793) INFO 11-28 15:05:16 [launcher.py:304] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/root/.local/share/uv/python/cpython-3.13.18-linux-x86_64-gnu/lib/python3.13/multiprocessing/resource_tracker.py:479: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown: {'/mp-l8nosrpi'}
+  warnings.warn(

@@ -324,19 +324,22 @@ class ModelRouter:
             base_url=endpoint.base_url,
             timeout=endpoint.timeout_s,
         ) as client:
-            resp = await client.chat.completions.create(
-                model=endpoint.model,
-                temperature=0.0,
-                max_tokens=512,
-                messages=[
+            kwargs: dict[str, Any] = {
+                "model": endpoint.model,
+                "temperature": 0.0,
+                "max_tokens": 512,
+                "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": user_prompt},
                 ],
-                response_format={
+                "response_format": {
                     "type": "json_schema",
                     "json_schema": {"name": "extraction_output", "schema": schema, "strict": True},
                 },
-            )
+            }
+            if endpoint.provider == "engineroom":
+                kwargs["extra_body"] = {"chat_template_kwargs": {"enable_thinking": False}}
+            resp = await client.chat.completions.create(**kwargs)
         content = resp.choices[0].message.content or "{}"
         usage = resp.usage
         in_tok = int(getattr(usage, "prompt_tokens", 0) or 0)

@@ -3,18 +3,18 @@
     "regulatory-extract-v1": {
       "name": "regulatory-extract-v1",
       "base_model": "Qwen/Qwen3-4B",
-      "sha256": "5e051713abb2ad0dc93017df5473f0f603296d1df487f2d2e86d7e4bd09b86b4",
-      "mlflow_run_id": "a60bfcc8def64b76b7dc073c164460d4",
+      "sha256": "f528f7ad7fcc0c3ce9b0e54bd6461c7e50c62f8be541702ce3e76d1e49f064d0",
+      "mlflow_run_id": "71c74e9cbf084a97a3121bd9c7559165",
       "promotion_policy": "controller-only",
-      "registered_at": "2026-11-28T08:50:54.995248+00:00"
+      "registered_at": "2026-11-28T14:27:33.739051+00:00"
     },
     "bad-adapter-canary": {
       "name": "bad-adapter-canary",
       "base_model": "Qwen/Qwen3-4B",
-      "sha256": "ac4d3493487a5de5af15bcdad7f317dc1c6a62cf1213c8de1023ac5fd8c02458",
-      "mlflow_run_id": "7bdd5e9fa1d54408ba13e18a30387f85",
+      "sha256": "941773e5c91873669a99a44d6e05d1f1a4f73d18ca5e22760e2fe6ef44a52a9d",
+      "mlflow_run_id": "0bd0919d932245ad939e6afee3967cd3",
       "promotion_policy": "controller-only",
-      "registered_at": "2026-11-28T08:50:55.651058+00:00"
+      "registered_at": "2026-11-28T14:27:34.247540+00:00"
     }
   }
 }

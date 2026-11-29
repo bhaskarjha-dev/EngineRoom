@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "ablation_name": "ablation_prefix_caching_off",
+  "control_arm": "study_vllm_qwen3_4b_fp8_citeright",
+  "mode": "measured",
+  "date": "2026-11-28",
+  "commit_sha": "b81120f",
+  "config_path": "bench/configs/ablations/prefix_caching.yaml",
+  "model_id": "Qwen/Qwen3-4B",
+  "hardware": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+  "repeats": 3,
+  "treatment_goodput_tok_s": 481.91,
+  "control_goodput_tok_s": 536.45,
+  "goodput_delta_tok_s": -54.54,
+  "ttft_p95_delta_ms": 205.04,
+  "tpot_p95_delta_ms": 13.97
+}

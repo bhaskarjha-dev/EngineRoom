@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp": "2026-11-28T18:13:04.956635+00:00",
+  "commit_sha": "b81120f",
+  "source_mode": "sampled_traces",
+  "model": "Qwen/Qwen3-4B-FP8",
+  "n_sampled": 40,
+  "mean_score": 100.0,
+  "min_score_threshold": 90.0,
+  "drift_detected": false,
+  "gate_action": "pass"
+}

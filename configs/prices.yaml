@@ -84,6 +84,27 @@ models:
     output_per_1m_usd: 0.12
     source: "Derived from EngineRoom local Ada 12 GB / L4 24 GB goodput target"
 
+  Qwen/Qwen3-4B-FP8:
+    provider: engineroom
+    input_per_1m_usd: 0.038
+    cached_input_per_1m_usd: 0.0095
+    output_per_1m_usd: 0.114
+    source: "Measured RTX 3500 Ada vLLM FP8 goodput unit cost ($0.1140/M output)"
+
+  Qwen/Qwen3-4B-AWQ:
+    provider: engineroom
+    input_per_1m_usd: 0.031
+    cached_input_per_1m_usd: 0.0078
+    output_per_1m_usd: 0.094
+    source: "Measured RTX 3500 Ada vLLM AWQ W4A16 goodput unit cost ($0.0938/M output)"
+
+  regulatory-extract-v1:
+    provider: engineroom
+    input_per_1m_usd: 0.04
+    cached_input_per_1m_usd: 0.01
+    output_per_1m_usd: 0.12
+    source: "Derived from EngineRoom multi-LoRA serving on Qwen/Qwen3-4B"
+
   Qwen/Qwen3-0.6B:
     provider: engineroom
     input_per_1m_usd: 0.015

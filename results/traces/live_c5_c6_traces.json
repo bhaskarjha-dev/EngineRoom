@@ -1,0 +1,48 @@
+[
+  {
+    "name": "generate_content Qwen/Qwen3-4B-FP8",
+    "trace_id": "d2094e281a3a4a18700873bfebf236e1",
+    "span_id": "82b2cad48f42ebf8",
+    "parent_span_id": null,
+    "status": "UNSET",
+    "attributes": {
+      "gen_ai.operation.name": "generate_content",
+      "gen_ai.provider.name": "engineroom",
+      "gen_ai.request.model": "Qwen/Qwen3-4B-FP8",
+      "app.tenant": "tenant_citeright",
+      "app.run_id": "live-c5-fp8",
+      "app.genai_semconv_version": "1.3b0",
+      "app.eval.case_id": "ext-0001",
+      "gen_ai.response.model": "Qwen/Qwen3-4B-FP8",
+      "gen_ai.usage.input_tokens": 259,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.usage.output_tokens": 125,
+      "app.cost_usd": 2.409e-05,
+      "app.cost_inr": 0.002048
+    },
+    "semconv_version": "1.3b0"
+  },
+  {
+    "name": "generate_content regulatory-extract-v1",
+    "trace_id": "54549b84cbded0d9cac6f659b5bf9ac4",
+    "span_id": "93af4851b387064c",
+    "parent_span_id": null,
+    "status": "UNSET",
+    "attributes": {
+      "gen_ai.operation.name": "generate_content",
+      "gen_ai.provider.name": "engineroom",
+      "gen_ai.request.model": "regulatory-extract-v1",
+      "app.tenant": "tenant_dutybound",
+      "app.run_id": "live-c5-lora",
+      "app.genai_semconv_version": "1.3b0",
+      "app.eval.case_id": "ext-0002",
+      "gen_ai.response.model": "regulatory-extract-v1",
+      "gen_ai.usage.input_tokens": 257,
+      "gen_ai.usage.cache_read.input_tokens": 0,
+      "gen_ai.usage.output_tokens": 138,
+      "app.cost_usd": 2.684e-05,
+      "app.cost_inr": 0.002281
+    },
+    "semconv_version": "1.3b0"
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "schema_version": "1.0.0",
+  "suite": "extraction-quantized-parity",
+  "suite_kind": "offline",
+  "dataset_version": "1.0.0",
+  "dataset_sha256": "90af68842ff7bd9c8693c6174c9eaf710d0e40e9ac8e57d7991d736b0f3eeb13",
+  "commit_sha": "b81120f",
+  "timestamp": "2026-11-28T14:59:01.018959+00:00",
+  "inspect_version": "0.3.280",
+  "holdout_version": "0.1.0",
+  "model_aliases": {
+    "bf16_reference": "Qwen/Qwen3-4B"
+  },
+  "price_table_date": "2026-11-28",
+  "environment": {
+    "hardware": "NVIDIA RTX 3500 Ada Generation Laptop GPU (12 GB)"
+  },
+  "metrics": [
+    {
+      "name": "extraction_schema_score",
+      "role": "gated",
+      "value": 100.0,
+      "ci_low": 100.0,
+      "ci_high": 100.0,
+      "ci_method": "percentile_bootstrap",
+      "resamples": 10000,
+      "n": 350,
+      "seeds": [
+        42
+      ],
+      "epochs": 1,
+      "is_judged": false
+    }
+  ],
+  "comparisons": [
+    {
+      "base_commit": "b81120f",
+      "metric": "extraction_schema_score",
+      "base_value": 100.0,
+      "head_value": 100.0,
+      "delta": 0.0,
+      "paired_ci_low": 0.0,
+      "paired_ci_high": 0.0,
+      "effect_size_points": 0.0,
+      "cohens_dz": 0.0,
+      "test_name": "paired_bootstrap_10k_and_sign_flip",
+      "p_value": 1.0,
+      "holm_alpha": 0.05,
+      "mde_80": 0.0,
+      "decision": "pass",
+      "reason": "bf16_aa vs BF16 CI=[0.00, 0.00] (threshold > -2.0 pts)"
+    },
+    {
+      "base_commit": "b81120f",
+      "metric": "extraction_schema_score",
+      "base_value": 100.0,
+      "head_value": 100.0,
+      "delta": 0.0,
+      "paired_ci_low": 0.0,
+      "paired_ci_high": 0.0,
+      "effect_size_points": 0.0,
+      "cohens_dz": 0.0,
+      "test_name": "paired_bootstrap_10k_and_sign_flip",
+      "p_value": 1.0,
+      "holm_alpha": 0.05,
+      "mde_80": 0.0,
+      "decision": "pass",
+      "reason": "fp8 vs BF16 CI=[0.00, 0.00] (threshold > -2.0 pts)"
+    },
+    {
+      "base_commit": "b81120f",
+      "metric": "extraction_schema_score",
+      "base_value": 100.0,
+      "head_value": 100.0,
+      "delta": 0.0,
+      "paired_ci_low": 0.0,
+      "paired_ci_high": 0.0,
+      "effect_size_points": 0.0,
+      "cohens_dz": 0.0,
+      "test_name": "paired_bootstrap_10k_and_sign_flip",
+      "p_value": 1.0,
+      "holm_alpha": 0.05,
+      "mde_80": 0.0,
+      "decision": "pass",
+      "reason": "awq_4bit vs BF16 CI=[0.00, 0.00] (threshold > -2.0 pts)"
+    }
+  ]
+}

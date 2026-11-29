@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-28T08:10:18.817749+00:00",
+  "generated_at": "2026-11-29T04:07:09.259491+00:00",
   "hardware": {
     "ada_12gb": {
       "gpu_profile": "rtx-3500-ada-12gb",
@@ -9,13 +9,13 @@
       "datasheet_bandwidth_gbps": 384.0,
       "ridge_point_flops_per_byte": 90.1,
       "measured_cuda": true,
-      "measured_fp16_tflops": 56.22,
-      "measured_bandwidth_gbps": 282.88,
+      "measured_fp16_tflops": 63.91,
+      "measured_bandwidth_gbps": 321.51,
       "profiler_note": "Empirical CUDA BF16 GEMM + D2D bandwidth microbenchmark on RTX 3500 Ada (SM 8.9)",
       "cuda_device_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
       "cuda_vram_gb": 11.99,
       "sm_count": 40,
-      "measured_ridge_point": 198.74
+      "measured_ridge_point": 198.78
     },
     "l4_24gb": {
       "gpu_profile": "l4-24gb-rented-confirm",
@@ -27,5 +27,207 @@
       "profiler_note": "Modeled from NVIDIA L4 datasheet (pending 1h confirmation run)"
     }
   },
-  "points": []
+  "points": [
+    {
+      "config": "merged_weights_bf16",
+      "engine": "vllm",
+      "model_id": "Qwen/Qwen3-4B",
+      "quantization": "bf16",
+      "goodput_tok_s": 309.78,
+      "prefill_tflops": 22.9,
+      "prefill_compute_util_pct": 35.8,
+      "decode_gbps": 340.14,
+      "decode_bw_util_pct": 100.0,
+      "regime": "compute-bound prefill / memory-bandwidth-bound decode"
+    },
+    {
+      "config": "smoke_vllm_qwen3_0.6b",
+      "engine": "vllm",
+      "model_id": "Qwen/Qwen3-0.6B",
+      "quantization": "bf16",
+      "goodput_tok_s": 254.37,
+      "prefill_tflops": 6.41,
+      "prefill_compute_util_pct": 10.0,
+      "decode_gbps": 132.89,
+      "decode_bw_util_pct": 41.3,
+      "regime": "compute-bound prefill / memory-bandwidth-bound decode"
+    },
+    {
+      "config": "study_sglang_qwen3_4b_fp8_citeright",
+      "engine": "sglang",
+      "model_id": "Qwen/Qwen3-4B",
+      "quantization": "fp8",
+      "goodput_tok_s": 466.92,
+      "prefill_tflops": 47.39,
+      "prefill_compute_util_pct": 74.2,
+      "decode_gbps": 123.35,
+      "decode_bw_util_pct": 38.4,
+      "regime": "compute-bound prefill / memory-bandwidth-bound decode"
+    },
+    {
+      "config": "study_sglang_qwen3_4b_fp8_dutybound",
+      "engine": "sglang",
+      "model_id": "Qwen/Qwen3-4B",
+      "quantization": "fp8",
+      "goodput_tok_s": 402.72,
+      "prefill_tflops": 32.16,
+      "prefill_compute_util_pct": 50.3,
+      "decode_gbps": 112.24,
+      "decode_bw_util_pct": 34.9,
+      "regime": "compute-bound prefill / memory-bandwidth-bound decode"
+    },
+    {
+      "config": "study_vllm_qwen3_4b_awq_citeright",
+      "engine": "vllm",
+      "model_id": "Qwen/Qwen3-4B",
+      "quantization": "awq",
+      "goodput_tok_s": 651.75,
+      "prefill_tflops": 29.09,
+      "prefill_compute_util_pct": 45.5,
+      "decode_gbps": 181.41,
+      "decode_bw_util_pct": 56.4,
+      "regime": "compute-bound prefill / memory-bandwidth-bound decode"
+    },
+    {
+      "config": "study_vllm_qwen3_4b_bf16_citeright",
+      "engine": "vllm",
+      "model_id": "Qwen/Qwen3-4B",
+      "quantization": "bf16",
+      "goodput_tok_s": 234.28,
+      "prefill_tflops": 36.36,
+      "prefill_compute_util_pct": 56.9,
+      "decode_gbps": 291.44,
+      "decode_bw_util_pct": 90.6,
+      "regime": "compute-bound prefill / memory-bandwidth-bound decode"
+    },
+    {
+      "config": "study_vllm_qwen3_4b_fp8_citeright",
+      "engine": "vllm",
+      "model_id": "Qwen/Qwen3-4B",
+      "quantization": "fp8",
+      "goodput_tok_s": 536.45,
+      "prefill_tflops": 25.8,
+      "prefill_compute_util_pct": 40.4,
+      "decode_gbps": 204.28,
+      "decode_bw_util_pct": 63.5,
+      "regime": "compute-bound prefill / memory-bandwidth-bound decode"
+    },
+    {
+      "config": "study_vllm_qwen3_4b_fp8_dutybound",
+      "engine": "vllm",
+      "model_id": "Qwen/Qwen3-4B",
+      "quantization": "fp8",
+      "goodput_tok_s": 505.33,
+      "prefill_tflops": 15.94,
+      "prefill_compute_util_pct": 24.9,
+      "decode_gbps": 247.93,
+      "decode_bw_util_pct": 77.1,
+      "regime": "compute-bound prefill / memory-bandwidth-bound decode"
+    }
+  ],
+  "ncu_kernels": {
+    "schema_version": "1.0.0",
+    "tool": "NVIDIA Nsight Compute 2025.3.1 (ncu)",
+    "gpu": "NVIDIA RTX 3500 Ada Generation Laptop GPU (SM 8.9)",
+    "shape_notes": "Qwen3-4B MLP projection (hidden=2560, intermediate=9728)",
+    "report_file": "results/roofline/ada_qwen3_kernels.ncu-rep",
+    "kernels": [
+      {
+        "id": 0,
+        "range": "prefill_bf16",
+        "label": "Prefill BF16 (1024x2560x9728)",
+        "kernel": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn",
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 14.65,
+            "unit": "%"
+          },
+          "gpu__time_duration.sum": {
+            "value": 1290.0,
+            "unit": "us"
+          },
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+            "value": 87.87,
+            "unit": "%"
+          },
+          "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 87.87,
+            "unit": "%"
+          }
+        }
+      },
+      {
+        "id": 1,
+        "range": "prefill_fp8_sm89",
+        "label": "Prefill FP8 E4M3 SM8.9 (1024x2560x9728)",
+        "kernel": "sm89_xmma_gemm_e4m3bf16_e4m3f32_f32_tn_n_tilesize128x64x64_stage4_warpsize2x2x1_tensor16x8x32_algo2_execute_kernel__5x_cublas",
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 12.88,
+            "unit": "%"
+          },
+          "gpu__time_duration.sum": {
+            "value": 650.27,
+            "unit": "us"
+          },
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+            "value": 87.3,
+            "unit": "%"
+          },
+          "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 87.3,
+            "unit": "%"
+          }
+        }
+      },
+      {
+        "id": 2,
+        "range": "decode_batch1_bf16",
+        "label": "Decode Batch=1 BF16 GEMV (1x2560x9728)",
+        "kernel": "cublasGemv_bf16_internal",
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 89.56,
+            "unit": "%"
+          },
+          "gpu__time_duration.sum": {
+            "value": 166.59,
+            "unit": "us"
+          },
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+            "value": 0.0,
+            "unit": "%"
+          },
+          "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 42.64,
+            "unit": "%"
+          }
+        }
+      },
+      {
+        "id": 3,
+        "range": "decode_batch16_bf16",
+        "label": "Decode Batch=16 BF16 GEMM (16x2560x9728)",
+        "kernel": "cutlass::Kernel2_bf16_gemm",
+        "metrics": {
+          "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 79.35,
+            "unit": "%"
+          },
+          "gpu__time_duration.sum": {
+            "value": 188.35,
+            "unit": "us"
+          },
+          "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+            "value": 18.77,
+            "unit": "%"
+          },
+          "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+            "value": 66.21,
+            "unit": "%"
+          }
+        }
+      }
+    ]
+  }
 }

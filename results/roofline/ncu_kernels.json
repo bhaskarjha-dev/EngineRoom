@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "tool": "NVIDIA Nsight Compute 2025.3.1 (ncu)",
+  "gpu": "NVIDIA RTX 3500 Ada Generation Laptop GPU (SM 8.9)",
+  "shape_notes": "Qwen3-4B MLP projection (hidden=2560, intermediate=9728)",
+  "report_file": "results/roofline/ada_qwen3_kernels.ncu-rep",
+  "kernels": [
+    {
+      "id": 0,
+      "range": "prefill_bf16",
+      "label": "Prefill BF16 (1024x2560x9728)",
+      "kernel": "ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_32x1_nn",
+      "metrics": {
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 14.65,
+          "unit": "%"
+        },
+        "gpu__time_duration.sum": {
+          "value": 1290.0,
+          "unit": "us"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 87.87,
+          "unit": "%"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 87.87,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": 1,
+      "range": "prefill_fp8_sm89",
+      "label": "Prefill FP8 E4M3 SM8.9 (1024x2560x9728)",
+      "kernel": "sm89_xmma_gemm_e4m3bf16_e4m3f32_f32_tn_n_tilesize128x64x64_stage4_warpsize2x2x1_tensor16x8x32_algo2_execute_kernel__5x_cublas",
+      "metrics": {
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 12.88,
+          "unit": "%"
+        },
+        "gpu__time_duration.sum": {
+          "value": 650.27,
+          "unit": "us"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 87.3,
+          "unit": "%"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 87.3,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": 2,
+      "range": "decode_batch1_bf16",
+      "label": "Decode Batch=1 BF16 GEMV (1x2560x9728)",
+      "kernel": "cublasGemv_bf16_internal",
+      "metrics": {
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 89.56,
+          "unit": "%"
+        },
+        "gpu__time_duration.sum": {
+          "value": 166.59,
+          "unit": "us"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 0.0,
+          "unit": "%"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 42.64,
+          "unit": "%"
+        }
+      }
+    },
+    {
+      "id": 3,
+      "range": "decode_batch16_bf16",
+      "label": "Decode Batch=16 BF16 GEMM (16x2560x9728)",
+      "kernel": "cutlass::Kernel2_bf16_gemm",
+      "metrics": {
+        "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 79.35,
+          "unit": "%"
+        },
+        "gpu__time_duration.sum": {
+          "value": 188.35,
+          "unit": "us"
+        },
+        "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+          "value": 18.77,
+          "unit": "%"
+        },
+        "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+          "value": 66.21,
+          "unit": "%"
+        }
+      }
+    }
+  ]
+}
