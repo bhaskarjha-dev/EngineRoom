@@ -33,6 +33,12 @@ Self-hosted LLM serving: a single-GPU study of cost at a two-part tail-latency S
 | `nightly-holdout-drift` | Nightly Holdout trace-sample drift check | Mean sampled extraction score | 100.00/100 (pass) | 40 | Live vLLM FP8 sampled-trace scorer | `V1` | `make drift` | Qwen/Qwen3-4B-FP8 / RTX 3500 Ada | [results/drift/2026-11-28-b81120f/drift_report.json](results/drift/2026-11-28-b81120f/drift_report.json) |
 <!-- END_EVIDENCE -->
 
+## Visual Study Figures
+
+![Measured Single-GPU Goodput and Controlled Ablations](docs/figures/goodput_and_ablations.svg)
+![GPU Roofline and Nsight Compute Profile](docs/figures/roofline_ada_vs_l4.svg)
+![Self-Hosted Unit Economics and Hosted API Break-Even](docs/figures/breakeven_curve.svg)
+
 ## Explicit Non-Claims
 
 - Benchmark measurements hold strictly for the named local GPU (`NVIDIA RTX 3500 Ada Generation Laptop GPU 12 GB`), pinned engine versions and digests, synthetic CiteRight and Dutybound trace workloads, and the named open model (`Qwen/Qwen3-4B` / `Qwen/Qwen3-0.6B`). They are not a universal ranking across hardware generations.

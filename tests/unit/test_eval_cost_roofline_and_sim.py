@@ -10,6 +10,7 @@ import jsonschema
 from hypothesis import given
 from hypothesis import strategies as st
 
+from engineroom.bench.charts import generate_study_charts
 from engineroom.bench.cost import compute_serving_cost_and_breakeven
 from engineroom.bench.roofline import (
     compute_workload_roofline_points,
@@ -387,3 +388,94 @@ def test_cluster_evidence_priority_drift_and_quantized_pricing(tmp_path: Path) -
     )
     assert "ncu_kernels" in ncu_rep
     assert "ampere_bf16_s1688gemm" in ncu_doc.read_text(encoding="utf-8")
+
+    # Verify nsys_timeline.json, ablation GPU hours in cost.py, and SVG chart rendering
+    (ncu_dir / "nsys_timeline.json").write_text(
+        json.dumps(
+            {
+                "tool": "NVIDIA Nsight Systems version 2025.3.2",
+                "regimes": [
+                    {
+                        "regime": "decode_b1_eager_36layers",
+                        "steps": 20,
+                        "total_ms": 413.8,
+                        "per_step_ms": 20.69,
+                    },
+                    {
+                        "regime": "decode_b1_cudagraph_36layers",
+                        "steps": 20,
+                        "total_ms": 367.237,
+                        "per_step_ms": 18.362,
+                        "speedup_vs_eager": 1.127,
+                        "host_overhead_saved_ms_per_step": 2.328,
+                    },
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    nsys_rep = generate_roofline_report(
+        study_results_root=tmp_path / "results" / "study",
+        out_dir=ncu_dir,
+        doc_path=ncu_doc,
+    )
+    assert "nsys_timeline" in nsys_rep
+    assert "decode_b1_cudagraph_36layers" in ncu_doc.read_text(encoding="utf-8")
+
+    std_study_dir = tmp_path / "results" / "study" / "cfg_s" / "2026-11-28-new"
+    std_study_dir.mkdir(parents=True)
+    (std_study_dir / "study_summary.json").write_text(
+        json.dumps(
+            {
+                "name": "cfg_s",
+                "engine": "vllm",
+                "model_id": "Qwen/Qwen3-4B",
+                "quantization": "fp8",
+                "workload": "citeright-rag",
+                "mode": "measured",
+                "elapsed_seconds": 180.0,
+                "goodput_tok_s": 400.0,
+                "best_p95_ttft_ms": 220.0,
+                "best_p95_tpot_ms": 20.0,
+                "best_p95_itl_ms": 18.0,
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    abl_study_dir = tmp_path / "results" / "ablations" / "abl_a" / "2026-11-28-new"
+    abl_study_dir.mkdir(parents=True)
+    (abl_study_dir / "study_summary.json").write_text(
+        json.dumps({"mode": "measured", "elapsed_seconds": 360.0}),
+        encoding="utf-8",
+    )
+    (abl_study_dir / "ablation_summary.json").write_text(
+        json.dumps(
+            {
+                "ablation_name": "ablation_prefix_caching_off",
+                "mode": "measured",
+                "goodput_delta_tok_s": -12.5,
+                "ttft_p95_delta_ms": 40.0,
+            }
+        ),
+        encoding="utf-8",
+    )
+    cost_with_abl = compute_serving_cost_and_breakeven(
+        study_results_root=tmp_path / "results" / "study",
+        out_dir=tmp_path / "out_cost2",
+        session_log_path=tmp_path / "log2.md",
+    )
+    assert cost_with_abl["spend_ledger"]["local_study_gpu_hours"] == 0.05
+    assert cost_with_abl["spend_ledger"]["local_ablation_gpu_hours"] == 0.1
+    assert cost_with_abl["spend_ledger"]["local_ada_gpu_hours"] == 0.15
+
+    charts = generate_study_charts(
+        roofline_path=ncu_dir / "roofline.json",
+        cost_path=tmp_path / "out_cost2" / "cost_report.json",
+        ablations_root=tmp_path / "results" / "ablations",
+        out_dir=tmp_path / "figures",
+    )
+    assert set(charts.keys()) == {"roofline", "goodput", "breakeven"}
+    for chart_path in charts.values():
+        svg_text = chart_path.read_text(encoding="utf-8")
+        assert "<svg" in svg_text and "</svg>" in svg_text
