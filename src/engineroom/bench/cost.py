@@ -10,14 +10,33 @@ from typing import Any
 from engineroom.config import load_price_table
 
 
+def _sum_measured_elapsed_hours(root: Path) -> float:
+    """Sum measured GPU elapsed hours across study_summary.json files under root."""
+    if not root.exists():
+        return 0.0
+    total = 0.0
+    for path in sorted(root.rglob("study_summary.json")):
+        summary = json.loads(path.read_text(encoding="utf-8"))
+        if summary.get("mode") == "simulator":
+            continue
+        total += float(summary.get("elapsed_seconds", 0.0) or 0.0) / 3600.0
+    return total
+
+
 def compute_serving_cost_and_breakeven(
     *,
     study_results_root: Path = Path("results/study"),
+    ablation_results_root: Path | None = None,
     out_dir: Path = Path("results/cost"),
     session_log_path: Path = Path("docs/ops/session-log.md"),
 ) -> dict[str, Any]:
     """Derive $/M tokens at goodput and hosted API break-even volumes from committed prices.yaml."""
     out_dir.mkdir(parents=True, exist_ok=True)
+    ablation_root = (
+        ablation_results_root
+        if ablation_results_root is not None
+        else study_results_root.parent / "ablations"
+    )
     prices = load_price_table()
     usd_to_inr = prices.usd_to_inr
     hosted_ref = prices.hosted_apis["qwen3-4b-hosted"]
@@ -27,15 +46,15 @@ def compute_serving_cost_and_breakeven(
     )
 
     rows: list[dict[str, Any]] = []
-    total_local_gpu_hours = 0.0
+    study_gpu_hours = _sum_measured_elapsed_hours(study_results_root)
+    ablation_gpu_hours = _sum_measured_elapsed_hours(ablation_root)
+    total_local_gpu_hours = study_gpu_hours + ablation_gpu_hours
     if study_results_root.exists():
         latest_summaries: dict[str, tuple[Path, dict[str, Any]]] = {}
         for p in sorted(study_results_root.rglob("study_summary.json")):
             summary = json.loads(p.read_text(encoding="utf-8"))
             if summary.get("mode") == "simulator":
                 continue
-            elapsed_h = float(summary.get("elapsed_seconds", 0.0) or 0.0) / 3600.0
-            total_local_gpu_hours += elapsed_h
             latest_summaries[str(summary.get("name", p.stem))] = (p, summary)
         for _name, (p, summary) in sorted(latest_summaries.items()):
             gpu_profile = str(summary.get("gpu_profile", "rtx-3500-ada-12gb"))
@@ -103,6 +122,8 @@ def compute_serving_cost_and_breakeven(
         "breakeven_curve": curve,
         "spend_ledger": {
             "local_ada_gpu_hours": round(total_local_gpu_hours, 4),
+            "local_study_gpu_hours": round(study_gpu_hours, 4),
+            "local_ablation_gpu_hours": round(ablation_gpu_hours, 4),
             "local_cloud_spend_inr": 0.0,
             "l4_1h_confirm_budget_cap_inr": 200.0,
             "l4_1h_confirm_spend_inr": 0.0,

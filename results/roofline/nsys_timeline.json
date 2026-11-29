@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "captured_at": "2026-11-29T04:40:48.932786+00:00",
+  "tool": "NVIDIA Nsight Systems version 2025.3.2.474-253236389321v0",
+  "gpu_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+  "model_shape": "Qwen/Qwen3-4B (36 layers, hidden=2560, intermediate=9728, q=4096, kv=1024)",
+  "steps_per_regime": 20,
+  "report_file": "results/roofline/ada_qwen3_timeline.nsys-rep",
+  "regimes": [
+    {
+      "regime": "decode_b1_eager_36layers",
+      "steps": 20,
+      "total_ms": 413.8,
+      "per_step_ms": 20.69
+    },
+    {
+      "regime": "decode_b16_eager_36layers",
+      "steps": 20,
+      "total_ms": 388.834,
+      "per_step_ms": 19.442
+    },
+    {
+      "regime": "decode_b16_cudagraph_36layers",
+      "steps": 20,
+      "total_ms": 375.974,
+      "per_step_ms": 18.799,
+      "speedup_vs_eager": 1.034,
+      "host_overhead_saved_ms_per_step": 0.643
+    },
+    {
+      "regime": "decode_b1_cudagraph_36layers",
+      "steps": 20,
+      "total_ms": 367.237,
+      "per_step_ms": 18.362,
+      "speedup_vs_eager": 1.127,
+      "host_overhead_saved_ms_per_step": 2.328
+    }
+  ],
+  "cuda_api_summary": [
+    {
+      "api": "cudaDeviceSynchronize",
+      "calls": 10,
+      "total_ms": 1128.432,
+      "avg_us": 112843.16
+    },
+    {
+      "api": "cudaLaunchKernel",
+      "calls": 15671,
+      "total_ms": 371.957,
+      "avg_us": 23.74
+    },
+    {
+      "api": "cuLibraryLoadData",
+      "calls": 14,
+      "total_ms": 105.797,
+      "avg_us": 7556.9
+    },
+    {
+      "api": "cudaGraphLaunch_v10000",
+      "calls": 46,
+      "total_ms": 16.25,
+      "avg_us": 353.27
+    },
+    {
+      "api": "cudaGraphInstantiateWithFlags_v11040",
+      "calls": 2,
+      "total_ms": 3.899,
+      "avg_us": 1949.68
+    }
+  ],
+  "note": "WSL2 WDDM exposes host CUDA API, NVTX ranges, and CUDA Graph capture/launch timing to nsys while omitting GPU hardware kernel timestamps (captured separately via ncu)."
+}

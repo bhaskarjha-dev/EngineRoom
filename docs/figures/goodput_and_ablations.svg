@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 430" width="980" height="430" role="img" aria-label="Measured Single-GPU Goodput &amp; Controlled Ablation Effects (RTX 3500 Ada 12 GB)">
+  <style>
+    text { font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; fill: #0f172a; }
+    .title { font-size: 16px; font-weight: 700; }
+    .subtitle { font-size: 11px; fill: #475569; }
+    .panel-title { font-size: 13px; font-weight: 700; fill: #1e293b; }
+    .axis-label { font-size: 10px; fill: #475569; }
+    .tick { font-size: 10px; fill: #64748b; }
+    .val { font-size: 10px; font-weight: 600; fill: #0f172a; }
+    .legend { font-size: 10px; fill: #334155; }
+  </style>
+  <rect x="0" y="0" width="980" height="430" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="20" y="28" class="title">Measured Single-GPU Goodput &amp; Controlled Ablation Effects (RTX 3500 Ada 12 GB)</text>
+  <text x="20" y="45" class="subtitle">Two-part SLO: p95 TTFT &lt;= 1,000 ms and p95 TPOT &lt;= 100 ms with client_saturated == false (n = 3 repeats per rate)</text>
+  <text x="20" y="66" class="panel-title">Goodput at Two-Part SLO (output tok/s)</text>
+  <rect x="20" y="78" width="535" height="325" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="207" y="112" text-anchor="end" class="axis-label">vllm_qwen3_4b_awq_citeright</text>
+  <rect x="215" y="100" width="251.4" height="17" rx="3" fill="#0f766e"/>
+  <text x="472.4" y="112" class="val">651.8</text>
+  <text x="207" y="149" text-anchor="end" class="axis-label">vllm_qwen3_4b_fp8_citeright</text>
+  <rect x="215" y="137" width="206.9" height="17" rx="3" fill="#0f766e"/>
+  <text x="427.9" y="149" class="val">536.5</text>
+  <text x="207" y="186" text-anchor="end" class="axis-label">vllm_qwen3_4b_fp8_dutybound</text>
+  <rect x="215" y="174" width="194.9" height="17" rx="3" fill="#0f766e"/>
+  <text x="415.9" y="186" class="val">505.3</text>
+  <text x="207" y="223" text-anchor="end" class="axis-label">sglang_qwen3_4b_fp8_citeright</text>
+  <rect x="215" y="211" width="180.1" height="17" rx="3" fill="#2563eb"/>
+  <text x="401.1" y="223" class="val">466.9</text>
+  <text x="207" y="260" text-anchor="end" class="axis-label">sglang_qwen3_4b_fp8_dutybound</text>
+  <rect x="215" y="248" width="155.3" height="17" rx="3" fill="#2563eb"/>
+  <text x="376.3" y="260" class="val">402.7</text>
+  <text x="207" y="297" text-anchor="end" class="axis-label">merged_weights_bf16</text>
+  <rect x="215" y="285" width="119.5" height="17" rx="3" fill="#0f766e"/>
+  <text x="340.5" y="297" class="val">309.8</text>
+  <text x="207" y="334" text-anchor="end" class="axis-label">smoke_vllm_qwen3_0.6b</text>
+  <rect x="215" y="322" width="98.1" height="17" rx="3" fill="#0f766e"/>
+  <text x="319.1" y="334" class="val">254.4</text>
+  <text x="207" y="371" text-anchor="end" class="axis-label">vllm_qwen3_4b_bf16_citeright</text>
+  <rect x="215" y="359" width="90.4" height="17" rx="3" fill="#0f766e"/>
+  <text x="311.4" y="371" class="val">234.3</text>
+  <rect x="430" y="351" width="115" height="42" rx="5" fill="#ffffff" stroke="#cbd5e1"/><rect x="439" y="362" width="10" height="10" rx="2" fill="#0f766e"/><text x="454" y="371" class="legend">vLLM 0.34.0</text><rect x="439" y="379" width="10" height="10" rx="2" fill="#2563eb"/><text x="454" y="388" class="legend">SGLang 0.5.23</text>
+  <text x="575" y="66" class="panel-title">Controlled Ablation Goodput Delta (tok/s)</text>
+  <rect x="575" y="78" width="385" height="325" fill="#f8fafc" stroke="#cbd5e1"/>
+  <line x1="825" y1="93" x2="825" y2="388" stroke="#475569" stroke-width="1.5"/>
+  <text x="587" y="128" class="axis-label">adapter vs merged</text>
+  <text x="587" y="142" class="tick">TTFT +86.5 ms</text>
+  <rect x="799.4" y="118" width="25.6" height="18" rx="3" fill="#dc2626"/>
+  <text x="794.4" y="131" text-anchor="end" class="val">-13.9</text>
+  <text x="587" y="193" class="axis-label">prefix caching (off)</text>
+  <text x="587" y="207" class="tick">TTFT +205.0 ms</text>
+  <rect x="725.0" y="183" width="100.0" height="18" rx="3" fill="#dc2626"/>
+  <text x="720.0" y="196" text-anchor="end" class="val">-54.5</text>
+  <text x="587" y="258" class="axis-label">schema decoding (off)</text>
+  <text x="587" y="272" class="tick">TTFT -12.6 ms</text>
+  <rect x="825.0" y="248" width="3.7" height="18" rx="3" fill="#0f766e"/>
+  <text x="833.7" y="261" text-anchor="start" class="val">+2.0</text>
+  <text x="587" y="323" class="axis-label">speculative decoding</text>
+  <text x="587" y="337" class="tick">TTFT -3.6 ms</text>
+  <rect x="807.0" y="313" width="18.0" height="18" rx="3" fill="#dc2626"/>
+  <text x="802.0" y="326" text-anchor="end" class="val">-9.8</text>
+</svg>

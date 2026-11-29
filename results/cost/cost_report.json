@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-28T16:10:21.645911+00:00",
+  "generated_at": "2026-11-29T05:01:17.726622+00:00",
   "price_table_date": "2026-11-28",
   "usd_to_inr": 85.0,
   "hosted_reference_model": "Qwen/Qwen3-4B",
@@ -178,7 +178,9 @@
     }
   ],
   "spend_ledger": {
-    "local_ada_gpu_hours": 0.727,
+    "local_ada_gpu_hours": 1.1034,
+    "local_study_gpu_hours": 0.727,
+    "local_ablation_gpu_hours": 0.3764,
     "local_cloud_spend_inr": 0.0,
     "l4_1h_confirm_budget_cap_inr": 200.0,
     "l4_1h_confirm_spend_inr": 0.0,

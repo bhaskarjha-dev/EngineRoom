@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0.0",
-  "generated_at": "2026-11-29T04:07:09.259491+00:00",
+  "generated_at": "2026-11-29T05:01:17.516889+00:00",
   "hardware": {
     "ada_12gb": {
       "gpu_profile": "rtx-3500-ada-12gb",
@@ -9,13 +9,13 @@
       "datasheet_bandwidth_gbps": 384.0,
       "ridge_point_flops_per_byte": 90.1,
       "measured_cuda": true,
-      "measured_fp16_tflops": 63.91,
-      "measured_bandwidth_gbps": 321.51,
+      "measured_fp16_tflops": 58.88,
+      "measured_bandwidth_gbps": 372.22,
       "profiler_note": "Empirical CUDA BF16 GEMM + D2D bandwidth microbenchmark on RTX 3500 Ada (SM 8.9)",
       "cuda_device_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
       "cuda_vram_gb": 11.99,
       "sm_count": 40,
-      "measured_ridge_point": 198.78
+      "measured_ridge_point": 158.19
     },
     "l4_24gb": {
       "gpu_profile": "l4-24gb-rented-confirm",
@@ -35,9 +35,9 @@
       "quantization": "bf16",
       "goodput_tok_s": 309.78,
       "prefill_tflops": 22.9,
-      "prefill_compute_util_pct": 35.8,
+      "prefill_compute_util_pct": 38.9,
       "decode_gbps": 340.14,
-      "decode_bw_util_pct": 100.0,
+      "decode_bw_util_pct": 91.4,
       "regime": "compute-bound prefill / memory-bandwidth-bound decode"
     },
     {
@@ -47,9 +47,9 @@
       "quantization": "bf16",
       "goodput_tok_s": 254.37,
       "prefill_tflops": 6.41,
-      "prefill_compute_util_pct": 10.0,
+      "prefill_compute_util_pct": 10.9,
       "decode_gbps": 132.89,
-      "decode_bw_util_pct": 41.3,
+      "decode_bw_util_pct": 35.7,
       "regime": "compute-bound prefill / memory-bandwidth-bound decode"
     },
     {
@@ -59,9 +59,9 @@
       "quantization": "fp8",
       "goodput_tok_s": 466.92,
       "prefill_tflops": 47.39,
-      "prefill_compute_util_pct": 74.2,
+      "prefill_compute_util_pct": 80.5,
       "decode_gbps": 123.35,
-      "decode_bw_util_pct": 38.4,
+      "decode_bw_util_pct": 33.1,
       "regime": "compute-bound prefill / memory-bandwidth-bound decode"
     },
     {
@@ -71,9 +71,9 @@
       "quantization": "fp8",
       "goodput_tok_s": 402.72,
       "prefill_tflops": 32.16,
-      "prefill_compute_util_pct": 50.3,
+      "prefill_compute_util_pct": 54.6,
       "decode_gbps": 112.24,
-      "decode_bw_util_pct": 34.9,
+      "decode_bw_util_pct": 30.2,
       "regime": "compute-bound prefill / memory-bandwidth-bound decode"
     },
     {
@@ -83,9 +83,9 @@
       "quantization": "awq",
       "goodput_tok_s": 651.75,
       "prefill_tflops": 29.09,
-      "prefill_compute_util_pct": 45.5,
+      "prefill_compute_util_pct": 49.4,
       "decode_gbps": 181.41,
-      "decode_bw_util_pct": 56.4,
+      "decode_bw_util_pct": 48.7,
       "regime": "compute-bound prefill / memory-bandwidth-bound decode"
     },
     {
@@ -95,9 +95,9 @@
       "quantization": "bf16",
       "goodput_tok_s": 234.28,
       "prefill_tflops": 36.36,
-      "prefill_compute_util_pct": 56.9,
+      "prefill_compute_util_pct": 61.8,
       "decode_gbps": 291.44,
-      "decode_bw_util_pct": 90.6,
+      "decode_bw_util_pct": 78.3,
       "regime": "compute-bound prefill / memory-bandwidth-bound decode"
     },
     {
@@ -107,9 +107,9 @@
       "quantization": "fp8",
       "goodput_tok_s": 536.45,
       "prefill_tflops": 25.8,
-      "prefill_compute_util_pct": 40.4,
+      "prefill_compute_util_pct": 43.8,
       "decode_gbps": 204.28,
-      "decode_bw_util_pct": 63.5,
+      "decode_bw_util_pct": 54.9,
       "regime": "compute-bound prefill / memory-bandwidth-bound decode"
     },
     {
@@ -119,9 +119,9 @@
       "quantization": "fp8",
       "goodput_tok_s": 505.33,
       "prefill_tflops": 15.94,
-      "prefill_compute_util_pct": 24.9,
+      "prefill_compute_util_pct": 27.1,
       "decode_gbps": 247.93,
-      "decode_bw_util_pct": 77.1,
+      "decode_bw_util_pct": 66.6,
       "regime": "compute-bound prefill / memory-bandwidth-bound decode"
     }
   ],
@@ -229,5 +229,77 @@
         }
       }
     ]
+  },
+  "nsys_timeline": {
+    "schema_version": "1.0.0",
+    "captured_at": "2026-11-29T04:40:48.932786+00:00",
+    "tool": "NVIDIA Nsight Systems version 2025.3.2.474-253236389321v0",
+    "gpu_name": "NVIDIA RTX 3500 Ada Generation Laptop GPU",
+    "model_shape": "Qwen/Qwen3-4B (36 layers, hidden=2560, intermediate=9728, q=4096, kv=1024)",
+    "steps_per_regime": 20,
+    "report_file": "results/roofline/ada_qwen3_timeline.nsys-rep",
+    "regimes": [
+      {
+        "regime": "decode_b1_eager_36layers",
+        "steps": 20,
+        "total_ms": 413.8,
+        "per_step_ms": 20.69
+      },
+      {
+        "regime": "decode_b16_eager_36layers",
+        "steps": 20,
+        "total_ms": 388.834,
+        "per_step_ms": 19.442
+      },
+      {
+        "regime": "decode_b16_cudagraph_36layers",
+        "steps": 20,
+        "total_ms": 375.974,
+        "per_step_ms": 18.799,
+        "speedup_vs_eager": 1.034,
+        "host_overhead_saved_ms_per_step": 0.643
+      },
+      {
+        "regime": "decode_b1_cudagraph_36layers",
+        "steps": 20,
+        "total_ms": 367.237,
+        "per_step_ms": 18.362,
+        "speedup_vs_eager": 1.127,
+        "host_overhead_saved_ms_per_step": 2.328
+      }
+    ],
+    "cuda_api_summary": [
+      {
+        "api": "cudaDeviceSynchronize",
+        "calls": 10,
+        "total_ms": 1128.432,
+        "avg_us": 112843.16
+      },
+      {
+        "api": "cudaLaunchKernel",
+        "calls": 15671,
+        "total_ms": 371.957,
+        "avg_us": 23.74
+      },
+      {
+        "api": "cuLibraryLoadData",
+        "calls": 14,
+        "total_ms": 105.797,
+        "avg_us": 7556.9
+      },
+      {
+        "api": "cudaGraphLaunch_v10000",
+        "calls": 46,
+        "total_ms": 16.25,
+        "avg_us": 353.27
+      },
+      {
+        "api": "cudaGraphInstantiateWithFlags_v11040",
+        "calls": 2,
+        "total_ms": 3.899,
+        "avg_us": 1949.68
+      }
+    ],
+    "note": "WSL2 WDDM exposes host CUDA API, NVTX ranges, and CUDA Graph capture/launch timing to nsys while omitting GPU hardware kernel timestamps (captured separately via ncu)."
   }
 }

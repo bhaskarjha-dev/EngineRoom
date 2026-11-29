@@ -3,12 +3,37 @@
 from __future__ import annotations
 
 import json
-import time
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
 from engineroom.config import load_price_table
+
+
+def _median_cuda_event_seconds(
+    op: Any,
+    torch_mod: Any,
+    *,
+    warmup: int = 10,
+    iters: int = 20,
+    trials: int = 5,
+) -> float:
+    """Measure median per-iteration elapsed seconds using hardware CUDA events."""
+    for _ in range(warmup):
+        op()
+    torch_mod.cuda.synchronize()
+    samples: list[float] = []
+    for _ in range(trials):
+        ev_start = torch_mod.cuda.Event(enable_timing=True)
+        ev_end = torch_mod.cuda.Event(enable_timing=True)
+        ev_start.record()
+        for _ in range(iters):
+            op()
+        ev_end.record()
+        torch_mod.cuda.synchronize()
+        samples.append((ev_start.elapsed_time(ev_end) / 1000.0) / iters)
+    samples.sort()
+    return samples[len(samples) // 2]
 
 
 def measure_local_gpu_roofline(gpu_profile: str = "rtx-3500-ada-12gb") -> dict[str, Any]:
@@ -37,35 +62,21 @@ def measure_local_gpu_roofline(gpu_profile: str = "rtx-3500-ada-12gb") -> dict[s
         device = torch.device("cuda:0")
         props = torch.cuda.get_device_properties(device)
 
-        # 1. Compute-bound FP16/BF16 GEMM (4096 x 4096 x 4096)
+        # 1. Compute-bound FP16/BF16 GEMM (4096 x 4096 x 4096) via CUDA Events (median of 5 trials)
         n = 4096
         a = torch.randn((n, n), device=device, dtype=torch.bfloat16)
         b = torch.randn((n, n), device=device, dtype=torch.bfloat16)
-        for _ in range(5):
-            _ = a @ b
-        torch.cuda.synchronize()
-        start = time.perf_counter()
-        iters = 30
-        for _ in range(iters):
-            _ = a @ b
-        torch.cuda.synchronize()
-        gemm_s = (time.perf_counter() - start) / iters
+        gemm_s = _median_cuda_event_seconds(lambda: a @ b, torch, warmup=10, iters=20, trials=5)
         flops = 2.0 * (n**3)
         meas_tflops = round((flops / gemm_s) / 1e12, 2)
 
-        # 2. Memory-bandwidth-bound D2D copy (256 MiB buffer)
-        elems = 64 * 1024 * 1024  # 64M float32 = 256 MB
+        # 2. Memory-bandwidth-bound D2D copy (256 MiB buffer) via CUDA Events (median of 5 trials)
+        elems = 64 * 1024 * 1024  # 64M float32 = 256 MiB
         src = torch.ones(elems, device=device, dtype=torch.float32)
         dst = torch.empty_like(src)
-        for _ in range(5):
-            dst.copy_(src)
-        torch.cuda.synchronize()
-        start = time.perf_counter()
-        bw_iters = 50
-        for _ in range(bw_iters):
-            dst.copy_(src)
-        torch.cuda.synchronize()
-        copy_s = (time.perf_counter() - start) / bw_iters
+        copy_s = _median_cuda_event_seconds(
+            lambda: dst.copy_(src), torch, warmup=10, iters=30, trials=5
+        )
         # Read + write = 2 * size
         bytes_moved = 2.0 * elems * 4.0
         meas_gbps = round((bytes_moved / copy_s) / 1e9, 2)
@@ -192,6 +203,10 @@ def generate_roofline_report(
     ncu_data: dict[str, Any] | None = (
         json.loads(ncu_file.read_text(encoding="utf-8")) if ncu_file.exists() else None
     )
+    nsys_file = out_dir / "nsys_timeline.json"
+    nsys_data: dict[str, Any] | None = (
+        json.loads(nsys_file.read_text(encoding="utf-8")) if nsys_file.exists() else None
+    )
     report: dict[str, Any] = {
         "schema_version": "1.0.0",
         "generated_at": datetime.now(UTC).isoformat(),
@@ -200,10 +215,14 @@ def generate_roofline_report(
     }
     if ncu_data is not None:
         report["ncu_kernels"] = ncu_data
+    if nsys_data is not None:
+        report["nsys_timeline"] = nsys_data
     (out_dir / "roofline.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
 
     lines = [
         "# GPU Roofline Analysis (RTX 3500 Ada 12 GB & NVIDIA L4 24 GB)",
+        "",
+        "![GPU Roofline and Nsight Compute Profile](figures/roofline_ada_vs_l4.svg)",
         "",
         "## Hardware Bounds",
         "",
@@ -252,6 +271,25 @@ def generate_roofline_report(
             lines.append(
                 f"| {k.get('label', k.get('range', ''))} | `{k.get('kernel', '')}` | "
                 f"{dur:.2f} | {sm:.2f}% | {tensor:.2f}% | {dram:.2f}% |"
+            )
+    if nsys_data and nsys_data.get("regimes"):
+        lines.extend(
+            [
+                "",
+                f"## Nsight Systems Timeline Profile ({nsys_data.get('tool', 'nsys')})",
+                "",
+                "| Decode Regime (36 Layers, Qwen3-4B Shapes) | Steps | Total Time (ms) | Step Time (ms) | Speedup vs Eager | Saved Host Overhead (ms/step) |",
+                "|---|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for reg in nsys_data["regimes"]:
+            spd = reg.get("speedup_vs_eager")
+            saved = reg.get("host_overhead_saved_ms_per_step")
+            spd_str = f"{spd:.3f}x" if spd is not None else "-"
+            saved_str = f"{saved:.3f}" if saved is not None else "-"
+            lines.append(
+                f"| `{reg['regime']}` | {int(reg['steps'])} | {float(reg['total_ms']):.3f} | "
+                f"{float(reg['per_step_ms']):.3f} | {spd_str} | {saved_str} |"
             )
     doc_path.parent.mkdir(parents=True, exist_ok=True)
     doc_path.write_text("\n".join(lines) + "\n", encoding="utf-8")

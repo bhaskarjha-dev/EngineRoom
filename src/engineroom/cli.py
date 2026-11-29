@@ -10,6 +10,7 @@ import typer
 from rich.console import Console
 
 import engineroom
+from engineroom.bench.charts import generate_study_charts
 from engineroom.bench.cost import compute_serving_cost_and_breakeven
 from engineroom.bench.roofline import generate_roofline_report
 from engineroom.bench.runner import run_benchmark_study
@@ -225,10 +226,11 @@ def chaos(
 
 @app.command()
 def report() -> None:
-    """Regenerate roofline and unit-economics reports."""
+    """Regenerate roofline, unit-economics, and SVG study figures."""
     generate_roofline_report()
     compute_serving_cost_and_breakeven()
-    console.print("[green]Regenerated roofline and cost reports[/green]")
+    charts = generate_study_charts()
+    console.print(f"[green]Regenerated roofline, cost, and {len(charts)} SVG charts[/green]")
 
 
 @app.command()

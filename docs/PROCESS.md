@@ -19,4 +19,4 @@ EngineRoom follows specification-first, ADR-documented, and test-gated engineeri
    - CI validates Ruff lint/format, `pyrefly`, `pytest` unit/contract/property suites, `golangci-lint`, `go vet`, `controller-runtime` `envtest`, `OpenTofu` `fmt`/`validate`/`test`, `Helm 4` lint/template, `kind` + `llm-d-inference-sim`, `Gitleaks`, and `zizmor`.
 
 4. **Reproducible Evidence Compilation (`C8`):**
-   - `evidence.json` and the `README.md` evidence table compile deterministically from executed artifacts under `results/` via `make evidence`, separating local measured GPU/simulator/envtest rows (`V1` / `v0`) from unexecuted cloud runs.
+   - `evidence.json`, `docs/figures/*.svg`, and the `README.md` evidence table compile deterministically from executed artifacts under `results/` via `make report && make evidence`, alongside `ncu` kernel counters and `nsys` CUDA Graph timeline captures (`results/roofline/`), keeping local measured rows (`V1`) cleanly separated from pending external cloud runs.

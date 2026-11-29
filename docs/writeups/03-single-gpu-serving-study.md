@@ -15,16 +15,23 @@ All local measurements were executed uncontended on a single `NVIDIA RTX 3500 Ad
 
 Using `make roofline` ([results/roofline/roofline.json](../../results/roofline/roofline.json) and [docs/roofline.md](../roofline.md)), empirical CUDA microbenchmarks on this `RTX 3500 Ada` GPU measured:
 
+![GPU Roofline and Nsight Compute Profile](../figures/roofline_ada_vs_l4.svg)
+
 | GPU | Peak BF16 GEMM (TFLOP/s) | Memory Bandwidth (GB/s) | Ridge Point (FLOP/byte) | Source |
 |---|---:|---:|---:|---|
-| NVIDIA RTX 3500 Ada Generation Laptop GPU (12 GB) | `63.91` (datasheet `34.6`) | `321.51` (datasheet `384.0`) | `198.78` | Measured CUDA 4096x4096 BF16 GEMM + 256 MiB D2D copy |
+| NVIDIA RTX 3500 Ada Generation Laptop GPU (12 GB) | `58.88` (datasheet `34.6`) | `372.22` (datasheet `384.0`) | `158.19` | Measured CUDA 4096x4096 BF16 GEMM + 256 MiB D2D copy |
 | NVIDIA L4 (24 GB PCIe) | `121.0` | `300.0` | `403.33` | Modeled from datasheet (pending 1-hour confirmation run) |
 
-Measured sustained BF16 Tensor Core throughput exceeded the base laptop TGP datasheet figure under short boost clocks (`63.91` vs `34.6 TFLOP/s`), whereas measured device-to-device memory bandwidth (`321.51 GB/s`) fell below the `384.0 GB/s` theoretical peak, keeping multi-request decode strictly memory-bandwidth-bound while prefill operates near or below the compute roof depending on sequence length and batching.
+Measured sustained BF16 Tensor Core throughput exceeded the base laptop TGP datasheet figure under boost clocks (`58.88` vs `34.6 TFLOP/s`), while hardware-timed D2D copy bandwidth measured `372.22 GB/s` (`96.9%` of the `384.0 GB/s` GDDR6 theoretical ceiling), placing single-batch decode firmly on the memory-bandwidth slope while batched prefill approaches the compute roof.
 
-Direct NVIDIA Nsight Compute (`ncu 2025.3.1`) profiling on `Qwen3-4B` MLP projection shapes (`hidden=2560`, `intermediate=9728`, [ncu_kernels.json](../../results/roofline/ncu_kernels.json)) confirms this regime split at the hardware counter level: `1024`-token `BF16` prefill reaches `87.87%` Tensor Core / SM throughput (`14.65%` DRAM, `1,290.0 us`), `SM 8.9` `FP8` (`e4m3`) prefill cuts kernel duration `1.98x` to `650.27 us` (`87.30%` Tensor Core, `12.88%` DRAM), `batch=1` decode hits `89.56%` DRAM throughput with `0.0%` Tensor Core utilization (`166.59 us`), and batching decode to `batch=16` pushes SM utilization to `66.21%` while holding duration nearly flat (`188.35 us`, `+13.1%` time for `16x` tokens).
+Direct NVIDIA Nsight Compute (`ncu 2025.3.1`) profiling on `Qwen3-4B` MLP projection shapes (`hidden=2560`, `intermediate=9728`, [ncu_kernels.json](../../results/roofline/ncu_kernels.json)) and Nsight Systems (`nsys 2025.3.2`) host-dispatch profiling across `36` `Qwen3-4B` layers ([nsys_timeline.json](../../results/roofline/nsys_timeline.json)) quantify both sides of this bottleneck:
+
+- **Kernel counters (`ncu 2025.3.1`):** `1024`-token `BF16` prefill reaches `87.87%` Tensor Core / SM throughput (`14.65%` DRAM, `1,290.00 us`), `SM 8.9` `FP8` (`e4m3`) prefill cuts kernel duration `1.98x` to `650.27 us` (`87.30%` Tensor Core, `12.88%` DRAM), `batch=1` decode hits `89.56%` DRAM throughput with `0.00%` Tensor Core utilization (`166.59 us`), and batching decode to `batch=16` raises SM utilization to `66.21%` (`79.35%` DRAM) while keeping kernel duration nearly flat (`188.35 us`, `+13.1%` time for `16x` tokens).
+- **Host dispatch timeline (`nsys 2025.3.2`):** Across `20` decode steps of `36` `Qwen3-4B` transformer blocks (`q`/`k`/`v`/`o` + `gate`/`up`/`down`), replay via CUDA Graph reduced `batch=1` step latency from `20.690 ms` eager (`15,671` `cudaLaunchKernel` calls across the profile averaging `23.74 us` each) to `18.362 ms` (`1.127x` speedup, saving `2.328 ms/step` of host launch overhead), and reduced `batch=16` step latency from `19.442 ms` to `18.799 ms` (`1.034x`).
 
 ## 3. vLLM vs. SGLang Goodput and Cost at the Latency SLO
+
+![Measured Single-GPU Goodput and Controlled Ablation Effects](../figures/goodput_and_ablations.svg)
 
 Table 1 summarizes every measured serving run in `evidence.json`, ordered by workload and precision (`1 USD = 85.00 INR` per [configs/prices.yaml](../../configs/prices.yaml), `2026-11-28`, using `$0.22/hr` amortized workstation cost for local `$/M` comparisons while actual cloud spend remains `0.00 INR`).
 
@@ -41,8 +48,8 @@ Table 1 summarizes every measured serving run in `evidence.json`, ordered by wor
 
 ### Key Serving Findings
 
-1. **KV-cache headroom and weight-bandwidth scaling govern 12 GB goodput:** In `BF16` (`study-study-vllm-qwen3-4b-bf16-citeright`), `~8.0 GB` of model weights leaves tight KV capacity (`max_model_len=1664`, `gpu_memory_utilization=0.82`), reaching `90.6%` estimated decode memory-bandwidth utilization (`291.44 GB/s`) at `2.0 rps` (`234.28 tok/s`) and breaching the `1,000 ms` TTFT SLO at `4.0 rps` (`2,440.99 ms` worst p95 TTFT). Compressing weights to `FP8` (`~4.2 GB`) and `AWQ W4A16` (`~2.4 GB`) doubles or triples available KV cache and lowers weight bytes per decode step: on `citeright-rag`, `FP8` reaches `536.45 tok/s` (`2.29x` BF16) and `AWQ W4A16` reaches `651.75 tok/s` (`2.78x` BF16, `14.37 ms` worst p95 TPOT, `$0.0938/M` output tokens).
-2. **`vLLM` vs. `SGLang 0.5.23` (`FP8`) shows a TTFT-versus-decode tradeoff:** On both `citeright-rag` and `dutybound-agent` at `6.0 rps`, `SGLang 0.5.23` delivered lower worst-case `p95 TTFT` (`139.62 ms` vs. `256.48 ms` on CiteRight; `137.62 ms` vs. `277.73 ms` on Dutybound, driving `47.39 TFLOP/s` or `74.2%` empirical prefill peak on CiteRight), whereas `vLLM 0.34.0` sustained lower `p95 TPOT` (`20.95 ms` vs. `34.55 ms` on CiteRight; `19.80 ms` vs. `37.73 ms` on Dutybound) and higher goodput (`+14.9%` on CiteRight, `+25.5%` on Dutybound).
+1. **KV-cache headroom and weight-bandwidth scaling govern 12 GB goodput:** In `BF16` (`study-study-vllm-qwen3-4b-bf16-citeright`), `~8.0 GB` of model weights leaves tight KV capacity (`max_model_len=1664`, `gpu_memory_utilization=0.82`), reaching `78.3%` of empirical D2D bandwidth (`291.4 GB/s`) at `2.0 rps` (`234.28 tok/s`) and breaching the `1,000 ms` TTFT SLO at `4.0 rps` (`2,440.99 ms` worst p95 TTFT). Compressing weights to `FP8` (`~4.2 GB`) and `AWQ W4A16` (`~2.4 GB`) doubles or triples available KV cache and lowers weight bytes per decode step: on `citeright-rag`, `FP8` reaches `536.45 tok/s` (`2.29x` BF16) and `AWQ W4A16` reaches `651.75 tok/s` (`2.78x` BF16, `14.37 ms` worst p95 TPOT, `$0.0938/M` output tokens).
+2. **`vLLM` vs. `SGLang 0.5.23` (`FP8`) shows a TTFT-versus-decode tradeoff:** On both `citeright-rag` and `dutybound-agent` at `6.0 rps`, `SGLang 0.5.23` delivered lower worst-case `p95 TTFT` (`139.62 ms` vs. `256.48 ms` on CiteRight; `137.62 ms` vs. `277.73 ms` on Dutybound, driving `47.39 TFLOP/s` or `80.5%` empirical prefill peak on CiteRight), whereas `vLLM 0.34.0` sustained lower `p95 TPOT` (`20.95 ms` vs. `34.55 ms` on CiteRight; `19.80 ms` vs. `37.73 ms` on Dutybound) and higher goodput (`+14.9%` on CiteRight, `+25.5%` on Dutybound).
 3. **Cold JIT sensitivity in `SGLang` and `vllm bench serve` cross-check:** During repeat 1 at `1.0 rps` on `study-study-sglang-qwen3-4b-fp8-citeright`, `SGLang`'s FlashInfer JIT compiler triggered a one-time kernel build stall (`55,516.37 ms` p95 TTFT, `435.80 ms` p95 TPOT; WSL2 also required `ninja-build`), after which repeats 2 and 3 dropped to `77.03 ms` and `70.17 ms` p95 TTFT (`15.28 ms` and `15.25 ms` TPOT) and rates `2.0`, `4.0`, and `6.0 rps` passed across all 3 repeats. On `vLLM`, independent `vllm bench serve --goodput` cross-checks with unshared random `512`-token prompts confirmed the ranking (`412.55 tok/s` AWQ, `360.79 tok/s` FP8 CiteRight, `357.42 tok/s` FP8 Dutybound, `148.80 tok/s` BF16 CiteRight), while running lower in absolute tok/s than `GuideLLM` because random prompts cannot reuse prefix-cache blocks.
 
 ## 4. Controlled Ablations (`n = 3` Repeats Each)
@@ -75,11 +82,13 @@ Both `FP8_DYNAMIC` and calibrated `AWQ W4A16` preserved exact strict-schema regu
 
 ## 6. Hosted API Break-Even and Spend Ledger (`cost-breakeven`)
 
+![Self-Hosted Unit Economics and Monthly Hosted API Break-Even](../figures/breakeven_curve.svg)
+
 Using `configs/prices.yaml` (`2026-11-28`) and a `4:1` input-to-output token ratio derived from the trace corpus, the reference hosted open-model API (`qwen3-4b-hosted` at `$0.10/M` input and `$0.30/M` output) yields a blended cost of `$0.7000/M` output tokens ([results/cost/cost_report.json](../../results/cost/cost_report.json)):
 
 - **Lowest measured self-hosted unit cost:** `vLLM` `AWQ W4A16` at `$0.0938/M` output tokens (`7.97 INR/M`), versus `$0.1139/M` (`9.68 INR/M`) for `vLLM` `FP8` and `$0.2608/M` (`22.17 INR/M`) for `vLLM` `BF16` on `citeright-rag`.
 - **Monthly volume break-even:** At `$0.22/hr` amortized workstation baseline (`$160.60/month` for `730 hours`), dedicated self-hosting crosses below `$0.7000/M` hosted API spend at **`229.43 M` output tokens/month** (`$160.60` vs. `$175.00/month` hosted at `250 M` output tok/mo; `$160.60` vs. `$700.00/month` at `1,000 M` output tok/mo).
-- **Logged GPU-hours and cloud spend:** [docs/ops/session-log.md](../ops/session-log.md) records `0.727` local `RTX 3500 Ada 12 GB` GPU-hours at `0.00 INR` cloud spend, with the `1-hour 24 GB L4` confirmation (`<= 200 INR` cap) and personal GCP trial GKE run pending human execution.
+- **Logged GPU-hours and cloud spend:** [docs/ops/session-log.md](../ops/session-log.md) records `1.103` local `RTX 3500 Ada 12 GB` GPU-hours (`0.727` study hours plus `0.376` ablation hours) at `0.00 INR` cloud spend, with the `1-hour 24 GB L4` confirmation (`<= 200 INR` cap) and personal GCP trial GKE run pending human execution.
 
 ## 7. Explicit Non-Claims
 
