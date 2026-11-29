@@ -1,0 +1,8 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: chaos-node-loss-spec
+data:
+  scenario: node-loss
+  method: "Delete an active engineroom-serving replica with grace-period=0 while probing /v1/chat/completions"
+  recovery_slo_seconds: "300"

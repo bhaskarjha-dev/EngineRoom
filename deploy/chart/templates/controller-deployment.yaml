@@ -49,6 +49,7 @@ spec:
       containers:
         - name: manager
           image: {{ .Values.controller.image }}
+          imagePullPolicy: {{ .Values.controller.imagePullPolicy | default "IfNotPresent" }}
           args:
             - --health-probe-bind-address=:{{ .Values.controller.port }}
           env:

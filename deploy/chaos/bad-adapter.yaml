@@ -1,0 +1,28 @@
+apiVersion: engineroom.bhaskarjha.dev/v1alpha1
+kind: AdapterRollout
+metadata:
+  name: bad-adapter-canary
+spec:
+  baseModel: Qwen/Qwen3-4B
+  poolRef:
+    name: engineroom-pool
+  registryUri: http://mlflow-registry.engineroom.svc.cluster.local:5000
+  baselineAdapter:
+    name: regulatory-extract-v1
+    version: "1"
+    sha256: "0000000000000000000000000000000000000000000000000000000000000000"
+  targetAdapter:
+    name: bad-adapter-canary
+    version: "1"
+    sha256: "deadbeefbadadapter0000000000000000000000000000000000000000000000"
+  canarySteps: [10, 50, 100]
+  minRequests: 20
+  minStepDuration: "1s"
+  holdoutGate:
+    suiteName: c2-parity
+    minScoreDelta: -1.0
+    minCiLow: -2.0
+  sloGate:
+    maxFastBurnRate: 14.4
+    maxSlowBurnRate: 6.0
+    maxP95TtftMs: 1000.0

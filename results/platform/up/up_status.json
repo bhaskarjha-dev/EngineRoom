@@ -1,8 +1,47 @@
 {
   "schema_version": "1.0.0",
   "target": "kind",
-  "mode": "preflight_blocked_no_docker",
-  "commit_sha": "uncommitted",
-  "timestamp": "2026-11-28T09:55:32.960438+00:00",
-  "message": "Docker daemon unavailable; chart validated via helm lint/template and simulator mode."
+  "cluster_name": "engineroom-ci",
+  "mode": "cluster_kind",
+  "commit_sha": "b81120f",
+  "timestamp": "2026-11-28T17:56:40.038162+00:00",
+  "ready_pods": 7,
+  "total_pods": 7,
+  "pods": [
+    {
+      "name": "engineroom-controller-5b9ff7699b-cfxlw",
+      "phase": "Running",
+      "ready": true
+    },
+    {
+      "name": "engineroom-gateway-proxy-9cd69645b-b8p46",
+      "phase": "Running",
+      "ready": true
+    },
+    {
+      "name": "engineroom-serving-777d4fd9c8-b6t9v",
+      "phase": "Running",
+      "ready": true
+    },
+    {
+      "name": "engineroom-serving-777d4fd9c8-m4cps",
+      "phase": "Running",
+      "ready": true
+    },
+    {
+      "name": "holdout-gate-65d96db4c5-4zgzx",
+      "phase": "Running",
+      "ready": true
+    },
+    {
+      "name": "llm-d-router-epp-77d548748f-zdbrw",
+      "phase": "Running",
+      "ready": true
+    },
+    {
+      "name": "mlflow-registry-75555d7c4f-t977f",
+      "phase": "Running",
+      "ready": true
+    }
+  ]
 }

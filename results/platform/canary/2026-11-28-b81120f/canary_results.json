@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "cluster_kind",
+  "timestamp": "2026-11-28T17:47:58.530924+00:00",
+  "commit_sha": "b81120f",
+  "valid_adapter_promoted": true,
+  "bad_adapter_rolled_back": true,
+  "promoted_detail": {
+    "phase": "Promoted",
+    "observed_requests": 25,
+    "canary_requests_sent": 25,
+    "target_weight": 100,
+    "active_sha256": "f528f7ad7fcc0c3ce9b0e54bd6461c7e50c62f8be541702ce3e76d1e49f064d0",
+    "reason": "Promoted adapter regulatory-extract-v1@1 (f528f7ad7fcc0c3ce9b0e54bd6461c7e50c62f8be541702ce3e76d1e49f064d0)"
+  },
+  "rollback_detail": {
+    "phase": "RolledBack",
+    "holdout_passed": false,
+    "target_weight": 0,
+    "baseline_weight": 100,
+    "reason": "Holdout gate failed: delta=-18.50 ci_low=-24.00 (Holdout C2 parity regression below -2.0 threshold)"
+  }
+}

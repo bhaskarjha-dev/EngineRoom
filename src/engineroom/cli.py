@@ -165,30 +165,62 @@ def audit(target: str = typer.Option("kind", help="kind or gke")) -> None:
 
 
 @app.command(name="step-test")
-def step_test(repeats: int = typer.Option(3, help="Number of load-step repeats")) -> None:
+def step_test(
+    repeats: int = typer.Option(3, help="Number of load-step repeats"),
+    base_url: str | None = typer.Option(None, help="Optional live gateway URL"),
+) -> None:
     """Run KEDA + llm-d priority load-step drill."""
-    console.print_json(json.dumps(run_priority_load_step(repeats=repeats)))
+    console.print_json(json.dumps(run_priority_load_step(base_url=base_url, repeats=repeats)))
 
 
 @app.command()
-def canary() -> None:
+def canary(
+    simulator: bool | None = typer.Option(
+        None, "--simulator/--cluster", help="Force local simulator or live kind cluster"
+    ),
+) -> None:
     """Run AdapterRollout valid promotion and bad-adapter rollback drill."""
-    console.print_json(json.dumps(run_canary_drill()))
+    console.print_json(json.dumps(run_canary_drill(simulator=simulator)))
 
 
 @app.command()
-def drift() -> None:
+def drift(
+    dataset_path: Path = typer.Option(
+        Path("eval/cases/cases_core.jsonl"), help="Core extraction case path"
+    ),
+    sampled_traces_path: Path | None = typer.Option(
+        None, help="Optional pre-captured sampled trace predictions JSON"
+    ),
+    base_url: str | None = typer.Option(
+        None, help="Optional OpenAI-compatible serving base URL (e.g. http://127.0.0.1:8000/v1)"
+    ),
+    model: str = typer.Option("Qwen/Qwen3-4B-FP8", help="Model name on live serving endpoint"),
+) -> None:
     """Run nightly Holdout trace-sample drift check."""
-    console.print_json(json.dumps(run_nightly_drift_check()))
+    console.print_json(
+        json.dumps(
+            run_nightly_drift_check(
+                dataset_path=dataset_path,
+                sampled_traces_path=sampled_traces_path,
+                base_url=base_url,
+                model=model,
+            )
+        )
+    )
 
 
 @app.command()
 def chaos(
     scenario: str = typer.Option("node-loss", help="node-loss, oom, or bad-adapter"),
     repeats: int = typer.Option(3, help="Number of fault repeats"),
+    simulator: bool | None = typer.Option(
+        None, "--simulator/--cluster", help="Force local simulator or live kind cluster"
+    ),
 ) -> None:
     """Run 3-repeat staged failover chaos drill."""
-    console.print_json(json.dumps(run_chaos_drill(scenario=scenario, repeats=repeats)))
+    console.print_json(
+        json.dumps(run_chaos_drill(scenario=scenario, repeats=repeats, simulator=simulator))
+    )
 
 
 @app.command()

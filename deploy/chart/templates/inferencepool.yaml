@@ -17,20 +17,30 @@ spec:
     port:
       number: 9002
 ---
-apiVersion: inference.networking.x-k8s.io/v1alpha2
+apiVersion: {{ .Values.gateway.inferenceObjectiveApiVersion | default "llm-d.ai/v1" }}
 kind: InferenceObjective
 metadata:
   name: regulatory-critical
 spec:
   priority: 100
+  {{- if eq (.Values.gateway.inferenceObjectiveApiVersion | default "llm-d.ai/v1") "llm-d.ai/v1" }}
+  poolRefs:
+    - name: {{ .Values.gateway.poolName }}
+  {{- else }}
   poolRef:
     name: {{ .Values.gateway.poolName }}
+  {{- end }}
 ---
-apiVersion: inference.networking.x-k8s.io/v1alpha2
+apiVersion: {{ .Values.gateway.inferenceObjectiveApiVersion | default "llm-d.ai/v1" }}
 kind: InferenceObjective
 metadata:
   name: regulatory-best-effort
 spec:
   priority: 10
+  {{- if eq (.Values.gateway.inferenceObjectiveApiVersion | default "llm-d.ai/v1") "llm-d.ai/v1" }}
+  poolRefs:
+    - name: {{ .Values.gateway.poolName }}
+  {{- else }}
   poolRef:
     name: {{ .Values.gateway.poolName }}
+  {{- end }}

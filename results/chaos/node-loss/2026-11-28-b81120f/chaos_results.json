@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "scenario": "node-loss",
+  "mode": "cluster_kind",
+  "timestamp": "2026-11-28T17:57:25.010964+00:00",
+  "commit_sha": "b81120f",
+  "repeats": 3,
+  "median_recovery_seconds": 9.883,
+  "max_recovery_seconds": 9.925,
+  "all_within_300s": true,
+  "runs": [
+    {
+      "repeat": 1,
+      "fault_observed": true,
+      "healthy_post_recovery": true,
+      "recovery_seconds": 9.817,
+      "within_5min_target": true,
+      "deleted_pod": "engineroom-serving-777d4fd9c8-b6t9v",
+      "probe_status_during_loss": 503
+    },
+    {
+      "repeat": 2,
+      "fault_observed": false,
+      "healthy_post_recovery": true,
+      "recovery_seconds": 9.883,
+      "within_5min_target": true,
+      "deleted_pod": "engineroom-serving-777d4fd9c8-k25pf",
+      "probe_status_during_loss": 200
+    },
+    {
+      "repeat": 3,
+      "fault_observed": false,
+      "healthy_post_recovery": true,
+      "recovery_seconds": 9.925,
+      "within_5min_target": true,
+      "deleted_pod": "engineroom-serving-777d4fd9c8-kp77c",
+      "probe_status_during_loss": 200
+    }
+  ]
+}

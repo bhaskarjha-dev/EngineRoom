@@ -18,12 +18,45 @@ spec:
       containers:
         - name: mlflow
           image: {{ .Values.registry.image }}
-          command: ["mlflow", "server", "--host", "0.0.0.0", "--port", "{{ .Values.registry.port }}"]
+          imagePullPolicy: {{ .Values.registry.imagePullPolicy | default "IfNotPresent" }}
+          command:
+            - mlflow
+            - server
+            - --host
+            - 0.0.0.0
+            - --port
+            - {{ .Values.registry.port | quote }}
+            - --backend-store-uri
+            - sqlite:////tmp/mlflow.db
+            - --default-artifact-root
+            - /tmp/mlartifacts
+            - --workers
+            - "1"
+            - --allowed-hosts
+            - "localhost:*,127.0.0.1:*,mlflow-registry:*,mlflow-registry.{{ .Release.Namespace }}.svc:*,mlflow-registry.{{ .Release.Namespace }}.svc.cluster.local:*"
           ports:
             - name: http
               containerPort: {{ .Values.registry.port }}
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.registry.port }}
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: {{ .Values.registry.port }}
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          volumeMounts:
+            - name: mlflow-tmp
+              mountPath: /tmp
           securityContext:
             allowPrivilegeEscalation: false
+      volumes:
+        - name: mlflow-tmp
+          emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
@@ -36,6 +69,7 @@ spec:
     - name: http
       port: {{ .Values.registry.port }}
       targetPort: {{ .Values.registry.port }}
+{{- if .Values.monitoring.serviceMonitorEnabled }}
 ---
 apiVersion: monitoring.coreos.com/v1
 kind: ServiceMonitor
@@ -49,3 +83,4 @@ spec:
     - port: http
       path: /metrics
       interval: 10s
+{{- end }}

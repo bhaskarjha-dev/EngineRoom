@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "scenario": "bad-adapter",
+  "mode": "cluster_kind",
+  "timestamp": "2026-11-28T17:50:47.120940+00:00",
+  "commit_sha": "b81120f",
+  "repeats": 3,
+  "median_recovery_seconds": 17.845,
+  "max_recovery_seconds": 18.094,
+  "all_within_300s": true,
+  "runs": [
+    {
+      "repeat": 1,
+      "fault_observed": true,
+      "healthy_post_recovery": true,
+      "recovery_seconds": 18.094,
+      "within_5min_target": true,
+      "burn_rate_5m": 100,
+      "rollback_reason": "SLO burn-rate breach: fast=100.00 slow=100.00 p95_ttft_ms=15.0"
+    },
+    {
+      "repeat": 2,
+      "fault_observed": true,
+      "healthy_post_recovery": true,
+      "recovery_seconds": 17.845,
+      "within_5min_target": true,
+      "burn_rate_5m": 100,
+      "rollback_reason": "SLO burn-rate breach: fast=100.00 slow=100.00 p95_ttft_ms=15.0"
+    },
+    {
+      "repeat": 3,
+      "fault_observed": true,
+      "healthy_post_recovery": true,
+      "recovery_seconds": 17.833,
+      "within_5min_target": true,
+      "burn_rate_5m": 100,
+      "rollback_reason": "SLO burn-rate breach: fast=100.00 slow=100.00 p95_ttft_ms=15.0"
+    }
+  ]
+}

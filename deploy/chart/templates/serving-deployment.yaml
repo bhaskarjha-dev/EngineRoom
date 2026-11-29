@@ -20,12 +20,25 @@ spec:
         - name: engine
           {{- if .Values.simulator.enabled }}
           image: {{ .Values.simulator.image }}
+          imagePullPolicy: {{ .Values.simulator.imagePullPolicy | default "IfNotPresent" }}
+          env:
+            - name: POD_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: status.podIP
           args:
             - --port={{ .Values.serving.port }}
             - --model={{ .Values.serving.baseModel }}
             - --mode=random
+            - --enable-kvcache
+            - --kv-cache-size=1024
+            - --max-num-seqs=8
+            - --time-to-first-token={{ .Values.simulator.timeToFirstToken | default "25ms" }}
+            - --inter-token-latency={{ .Values.simulator.interTokenLatency | default "5ms" }}
+            - '--lora-modules={"name":"{{ .Values.simulator.loraAdapter | default "regulatory-extract-v1" }}"}'
           {{- else }}
           image: {{ .Values.serving.image }}
+          imagePullPolicy: {{ .Values.serving.imagePullPolicy | default "IfNotPresent" }}
           env:
             - name: VLLM_ALLOW_RUNTIME_LORA_UPDATING
               value: "true"

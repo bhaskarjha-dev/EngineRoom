@@ -1,0 +1,35 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: engineroom-recording-rules
+  labels:
+    app.kubernetes.io/part-of: engineroom
+spec:
+  groups:
+    - name: engineroom.slo.adapter
+      interval: 15s
+      rules:
+        - record: engineroom:adapter_requests_total
+          expr: sum by (pool, adapter) (engineroom_adapter_requests_total)
+        - record: engineroom:slo_burn_rate_5m
+          expr: |
+            (
+              sum by (pool, adapter) (rate(engineroom_adapter_errors_total[5m]))
+              /
+              clamp_min(sum by (pool, adapter) (rate(engineroom_adapter_requests_total[5m])), 1e-6)
+            ) / 0.01
+        - record: engineroom:slo_burn_rate_30m
+          expr: |
+            (
+              sum by (pool, adapter) (rate(engineroom_adapter_errors_total[30m]))
+              /
+              clamp_min(sum by (pool, adapter) (rate(engineroom_adapter_requests_total[30m])), 1e-6)
+            ) / 0.01
+        - record: engineroom:ttft_p95_ms
+          expr: |
+            (
+              histogram_quantile(
+                0.95,
+                sum by (le, pool, adapter) (rate(vllm:time_to_first_token_seconds_bucket[5m]))
+              ) * 1000
+            ) or max by (pool, adapter) (engineroom_ttft_p95_ms)

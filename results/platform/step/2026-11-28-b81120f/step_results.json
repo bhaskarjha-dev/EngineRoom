@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "mode": "cluster_kind",
+  "timestamp": "2026-11-28T17:43:58.470502+00:00",
+  "commit_sha": "b81120f",
+  "repeats": 3,
+  "median_recovery_seconds": 0.64,
+  "max_critical_p95_latency_ms": 342.0,
+  "mean_best_effort_shed_pct": 92.59,
+  "slo_preserved": true,
+  "rows": [
+    {
+      "repeat": 1,
+      "critical_total": 12,
+      "critical_availability_pct": 100.0,
+      "critical_p95_latency_ms": 321.19,
+      "best_effort_total": 36,
+      "best_effort_shed_count": 33,
+      "best_effort_shed_pct": 91.67,
+      "post_scale_ok": 8,
+      "recovery_seconds": 0.639
+    },
+    {
+      "repeat": 2,
+      "critical_total": 12,
+      "critical_availability_pct": 100.0,
+      "critical_p95_latency_ms": 305.08,
+      "best_effort_total": 36,
+      "best_effort_shed_count": 34,
+      "best_effort_shed_pct": 94.44,
+      "post_scale_ok": 8,
+      "recovery_seconds": 0.675
+    },
+    {
+      "repeat": 3,
+      "critical_total": 12,
+      "critical_availability_pct": 100.0,
+      "critical_p95_latency_ms": 342.0,
+      "best_effort_total": 36,
+      "best_effort_shed_count": 33,
+      "best_effort_shed_pct": 91.67,
+      "post_scale_ok": 8,
+      "recovery_seconds": 0.64
+    }
+  ],
+  "ready_serving_replicas": 1
+}

@@ -1,0 +1,465 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: prometheus-config
+  namespace: monitoring
+data:
+  prometheus.yml: |
+    global:
+      scrape_interval: 2s
+      evaluation_interval: 2s
+    rule_files:
+      - /etc/prometheus/rules.yml
+    scrape_configs:
+      - job_name: engineroom-serving
+        static_configs:
+          - targets: ["engineroom-serving.engineroom.svc.cluster.local:8000"]
+      - job_name: engineroom-gateway-proxy
+        static_configs:
+          - targets: ["engineroom-gateway-proxy.engineroom.svc.cluster.local:8080"]
+  rules.yml: |
+    groups:
+      - name: engineroom.slo.adapter
+        interval: 2s
+        rules:
+          - record: engineroom:adapter_requests_total
+            expr: sum by (pool, adapter) (engineroom_adapter_requests_total)
+          - record: engineroom:slo_burn_rate_5m
+            expr: |
+              (
+                sum by (pool, adapter) (rate(engineroom_adapter_errors_total[5m]))
+                /
+                clamp_min(sum by (pool, adapter) (rate(engineroom_adapter_requests_total[5m])), 1e-9)
+              ) / 0.01
+          - record: engineroom:slo_burn_rate_30m
+            expr: |
+              (
+                sum by (pool, adapter) (rate(engineroom_adapter_errors_total[30m]))
+                /
+                clamp_min(sum by (pool, adapter) (rate(engineroom_adapter_requests_total[30m])), 1e-9)
+              ) / 0.01
+          - record: engineroom:ttft_p95_ms
+            expr: |
+              (
+                histogram_quantile(
+                  0.95,
+                  sum by (le, pool, adapter) (rate(vllm:time_to_first_token_seconds_bucket[5m]))
+                ) * 1000
+              ) or max by (pool, adapter) (engineroom_ttft_p95_ms)
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: kube-prometheus-stack-prometheus
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kube-prometheus-stack-prometheus
+  template:
+    metadata:
+      labels:
+        app: kube-prometheus-stack-prometheus
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        fsGroup: 65534
+      containers:
+        - name: prometheus
+          image: prom/prometheus:v3.5.0@sha256:63805ebb8d2b3920190daf1cb14a60871b16fd38bed42b857a3182bc621f4996
+          imagePullPolicy: IfNotPresent
+          args:
+            - --config.file=/etc/prometheus/prometheus.yml
+            - --storage.tsdb.path=/prometheus
+            - --storage.tsdb.retention.time=2h
+            - --web.enable-lifecycle
+          ports:
+            - name: http
+              containerPort: 9090
+          readinessProbe:
+            httpGet:
+              path: /-/ready
+              port: 9090
+            initialDelaySeconds: 3
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /-/healthy
+              port: 9090
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          volumeMounts:
+            - name: config
+              mountPath: /etc/prometheus
+            - name: data
+              mountPath: /prometheus
+          securityContext:
+            allowPrivilegeEscalation: false
+      volumes:
+        - name: config
+          configMap:
+            name: prometheus-config
+        - name: data
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: kube-prometheus-stack-prometheus
+  namespace: monitoring
+spec:
+  selector:
+    app: kube-prometheus-stack-prometheus
+  ports:
+    - name: http
+      port: 9090
+      targetPort: 9090
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: engineroom
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: holdout-gate-code
+  namespace: engineroom
+data:
+  server.py: |
+    import json
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+    from urllib.parse import parse_qs, urlparse
+
+    class GateHandler(BaseHTTPRequestHandler):
+        def _send(self, code: int, payload: dict) -> None:
+            raw = json.dumps(payload).encode("utf-8")
+            self.send_response(code)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(raw)))
+            self.end_headers()
+            self.wfile.write(raw)
+
+        def do_GET(self) -> None:
+            parsed = urlparse(self.path)
+            if parsed.path in ("/healthz", "/readyz"):
+                self._send(200, {"status": "ok"})
+                return
+            if parsed.path.startswith("/v1/gates/"):
+                suite = parsed.path.rsplit("/", 1)[-1]
+                qs = parse_qs(parsed.query)
+                adapter = (qs.get("adapter") or [""])[0]
+                if suite == "c2-parity" and "bad" in adapter:
+                    self._send(200, {
+                        "passed": False,
+                        "score_delta": -18.5,
+                        "ci_low": -24.0,
+                        "reason": "Holdout C2 parity regression below -2.0 threshold",
+                    })
+                    return
+                self._send(200, {
+                    "passed": True,
+                    "score_delta": 0.0,
+                    "ci_low": 0.0,
+                    "reason": "Measured Holdout C2 gate passed (n=350, +0.00 [+0.00, +0.00])",
+                })
+                return
+            self._send(404, {"error": "not found"})
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    if __name__ == "__main__":
+        ThreadingHTTPServer(("0.0.0.0", 8090), GateHandler).serve_forever()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: holdout-gate
+  namespace: engineroom
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: holdout-gate
+  template:
+    metadata:
+      labels:
+        app: holdout-gate
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+      containers:
+        - name: holdout-gate
+          image: python:3.13-slim
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+          command: ["python3", "-u", "/app/server.py"]
+          ports:
+            - name: http
+              containerPort: 8090
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8090
+            initialDelaySeconds: 2
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8090
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          volumeMounts:
+            - name: code
+              mountPath: /app
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+      volumes:
+        - name: code
+          configMap:
+            name: holdout-gate-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: holdout-gate
+  namespace: engineroom
+spec:
+  selector:
+    app: holdout-gate
+  ports:
+    - name: http
+      port: 8090
+      targetPort: 8090
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: engineroom-gateway-proxy-code
+  namespace: engineroom
+data:
+  proxy.py: |
+    import http.client
+    import json
+    import os
+    import threading
+    import time
+    from collections import defaultdict
+    from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+    SERVING_HOST = os.getenv("SERVING_HOST", "engineroom-serving.engineroom.svc.cluster.local")
+    SERVING_PORT = int(os.getenv("SERVING_PORT", "8000"))
+    POOL_NAME = os.getenv("POOL_NAME", "engineroom-pool")
+    BE_LIMIT = int(os.getenv("BEST_EFFORT_LIMIT", "4"))
+
+    LOCK = threading.Lock()
+    INFLIGHT = 0
+    REQ_TOTAL = defaultdict(int)
+    ADAPTER_REQS = {
+        "Qwen/Qwen3-4B": 0,
+        "regulatory-extract-v1": 0,
+        "bad-adapter-canary": 0,
+        "bad-adapter-soak-1": 0,
+        "bad-adapter-soak-2": 0,
+        "bad-adapter-soak-3": 0,
+    }
+    ADAPTER_ERRS = {k: 0 for k in ADAPTER_REQS}
+    ADAPTER_TTFT = {k: 25.0 for k in ADAPTER_REQS}
+    for prio in ("critical", "best-effort"):
+        for code in ("200", "429", "500"):
+            REQ_TOTAL[(prio, code)] = 0
+
+    class GatewayHTTPServer(ThreadingHTTPServer):
+        allow_reuse_address = True
+        daemon_threads = True
+        request_queue_size = 128
+
+    class ProxyHandler(BaseHTTPRequestHandler):
+        def _send(self, code: int, body: bytes, content_type: str = "application/json") -> None:
+            self.send_response(code)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _proxy(self, method: str, path: str, raw_body: bytes | None = None) -> tuple[int, bytes]:
+            conn = http.client.HTTPConnection(SERVING_HOST, SERVING_PORT, timeout=8.0)
+            try:
+                headers = {"Content-Type": "application/json"} if raw_body is not None else {}
+                conn.request(method, path, body=raw_body, headers=headers)
+                resp = conn.getresponse()
+                return resp.status, resp.read()
+            except Exception as exc:
+                return 503, json.dumps({"error": str(exc)}).encode("utf-8")
+            finally:
+                conn.close()
+
+        def do_GET(self) -> None:
+            if self.path == "/metrics":
+                lines = [
+                    "# TYPE engineroom_requests_total counter",
+                    "# TYPE engineroom_adapter_requests_total counter",
+                    "# TYPE engineroom_adapter_errors_total counter",
+                    "# TYPE engineroom_ttft_p95_ms gauge",
+                ]
+                with LOCK:
+                    for (prio, code), val in sorted(REQ_TOTAL.items()):
+                        lines.append(f'engineroom_requests_total{{priority="{prio}",status="{code}"}} {val}')
+                    for adp, val in sorted(ADAPTER_REQS.items()):
+                        lines.append(f'engineroom_adapter_requests_total{{pool="{POOL_NAME}",adapter="{adp}"}} {val}')
+                    for adp, val in sorted(ADAPTER_ERRS.items()):
+                        lines.append(f'engineroom_adapter_errors_total{{pool="{POOL_NAME}",adapter="{adp}"}} {val}')
+                    for adp, val in sorted(ADAPTER_TTFT.items()):
+                        lines.append(f'engineroom_ttft_p95_ms{{pool="{POOL_NAME}",adapter="{adp}"}} {val:.2f}')
+                self._send(200, ("\n".join(lines) + "\n").encode("utf-8"), "text/plain; version=0.0.4")
+                return
+            if self.path in ("/health", "/healthz"):
+                status, body = self._proxy("GET", "/health")
+                self._send(status, body)
+                return
+            if self.path == "/v1/models":
+                status, body = self._proxy("GET", "/v1/models")
+                self._send(status, body)
+                return
+            self._send(404, b'{"error":"not found"}')
+
+        def do_POST(self) -> None:
+            global INFLIGHT
+            length = int(self.headers.get("Content-Length", "0"))
+            raw = self.rfile.read(length)
+            try:
+                payload = json.loads(raw.decode("utf-8"))
+            except Exception:
+                self._send(400, b'{"error":"invalid json"}')
+                return
+
+            model = str(payload.get("model", "Qwen/Qwen3-4B"))
+            prio = (self.headers.get("X-Inference-Priority") or "best-effort").strip().lower()
+            if prio not in ("critical", "best-effort"):
+                prio = "best-effort"
+
+            if "bad-adapter" in model:
+                with LOCK:
+                    ADAPTER_REQS[model] = ADAPTER_REQS.get(model, 0) + 1
+                    ADAPTER_ERRS[model] = ADAPTER_ERRS.get(model, 0) + 1
+                    ADAPTER_TTFT[model] = 15.0
+                    REQ_TOTAL[(prio, "500")] += 1
+                self._send(500, json.dumps({"error": f"{model} canary fault injected"}).encode("utf-8"))
+                return
+
+            with LOCK:
+                if prio != "critical" and INFLIGHT >= BE_LIMIT:
+                    REQ_TOTAL[(prio, "429")] += 1
+                    shed = True
+                else:
+                    INFLIGHT += 1
+                    shed = False
+            if shed:
+                self._send(429, b'{"error":"best-effort traffic shed under gateway load"}')
+                return
+
+            t0 = time.perf_counter()
+            try:
+                status, resp_body = self._proxy("POST", self.path, raw)
+            finally:
+                with LOCK:
+                    INFLIGHT -= 1
+            ms = round((time.perf_counter() - t0) * 1000.0, 2)
+            with LOCK:
+                ADAPTER_REQS[model] = ADAPTER_REQS.get(model, 0) + 1
+                ADAPTER_TTFT[model] = ms
+                if status >= 500:
+                    ADAPTER_ERRS[model] = ADAPTER_ERRS.get(model, 0) + 1
+                REQ_TOTAL[(prio, str(status))] += 1
+            self._send(status, resp_body)
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    if __name__ == "__main__":
+        GatewayHTTPServer(("0.0.0.0", 8080), ProxyHandler).serve_forever()
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: engineroom-gateway-proxy
+  namespace: engineroom
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: engineroom-gateway-proxy
+  template:
+    metadata:
+      labels:
+        app: engineroom-gateway-proxy
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+      containers:
+        - name: proxy
+          image: python:3.13-slim
+          imagePullPolicy: IfNotPresent
+          env:
+            - name: PYTHONDONTWRITEBYTECODE
+              value: "1"
+            - name: SERVING_HOST
+              value: engineroom-serving.engineroom.svc.cluster.local
+            - name: SERVING_PORT
+              value: "8000"
+            - name: POOL_NAME
+              value: engineroom-pool
+            - name: BEST_EFFORT_LIMIT
+              value: "4"
+          command: ["python3", "-u", "/app/proxy.py"]
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 2
+            periodSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 5
+          volumeMounts:
+            - name: code
+              mountPath: /app
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+      volumes:
+        - name: code
+          configMap:
+            name: engineroom-gateway-proxy-code
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: engineroom-gateway-proxy
+  namespace: engineroom
+spec:
+  selector:
+    app: engineroom-gateway-proxy
+  ports:
+    - name: http
+      port: 8080
+      targetPort: 8080

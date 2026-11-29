@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: engineroom-oom-fault
+  labels:
+    app: engineroom-chaos-oom
+spec:
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 65532
+  containers:
+    - name: memory-hog
+      image: python:3.13-slim
+      command:
+        - python3
+        - -c
+        - "buf = bytearray(256 * 1024 * 1024); print(len(buf))"
+      resources:
+        limits:
+          memory: 32Mi
+        requests:
+          memory: 16Mi
+      securityContext:
+        allowPrivilegeEscalation: false

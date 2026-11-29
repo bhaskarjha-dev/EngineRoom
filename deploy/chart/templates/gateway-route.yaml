@@ -3,7 +3,7 @@ kind: Gateway
 metadata:
   name: {{ .Values.gateway.name }}
 spec:
-  gatewayClassName: llm-d-gateway
+  gatewayClassName: {{ .Values.gateway.gatewayClassName | default "llm-d-gateway" }}
   listeners:
     - name: http
       protocol: HTTP
@@ -27,6 +27,73 @@ spec:
         - group: inference.networking.k8s.io
           kind: InferencePool
           name: {{ .Values.gateway.poolName }}
+          port: {{ .Values.serving.port }}
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: {{ .Values.gateway.eppServiceName }}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: {{ .Values.gateway.eppServiceName }}
+rules:
+  - apiGroups: ["inference.networking.k8s.io"]
+    resources: ["inferencepools"]
+    verbs: ["get", "watch", "list"]
+  - apiGroups: ["llm-d.ai"]
+    resources: ["inferenceobjectives", "inferencemodelrewrites"]
+    verbs: ["get", "watch", "list"]
+  - apiGroups: [""]
+    resources: ["pods"]
+    verbs: ["get", "watch", "list"]
+  - apiGroups: ["authentication.k8s.io"]
+    resources: ["tokenreviews"]
+    verbs: ["create"]
+  - apiGroups: ["authorization.k8s.io"]
+    resources: ["subjectaccessreviews"]
+    verbs: ["create"]
+  - apiGroups: ["coordination.k8s.io"]
+    resources: ["leases"]
+    verbs: ["get", "list", "watch", "create", "update", "patch", "delete"]
+  - apiGroups: [""]
+    resources: ["events"]
+    verbs: ["create", "patch"]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: {{ .Values.gateway.eppServiceName }}-binding
+subjects:
+  - kind: ServiceAccount
+    name: {{ .Values.gateway.eppServiceName }}
+    namespace: {{ .Release.Namespace }}
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: {{ .Values.gateway.eppServiceName }}
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ .Values.gateway.eppServiceName }}-config
+data:
+  epp-config.yaml: |
+    apiVersion: llm-d.ai/v1
+    kind: EndpointPickerConfig
+    plugins:
+      - type: prefix-cache-scorer
+      - type: decode-filter
+      - type: max-score-picker
+      - type: single-profile-handler
+    schedulingProfiles:
+      - name: default
+        plugins:
+          - pluginRef: decode-filter
+          - pluginRef: max-score-picker
+          - pluginRef: prefix-cache-scorer
+            weight: 2
 ---
 apiVersion: apps/v1
 kind: Deployment
@@ -42,23 +109,56 @@ spec:
       labels:
         app: {{ .Values.gateway.eppServiceName }}
     spec:
+      serviceAccountName: {{ .Values.gateway.eppServiceName }}
       securityContext:
         runAsNonRoot: true
+        runAsUser: 65532
       containers:
         - name: epp
           image: {{ .Values.gateway.eppImage }}
+          imagePullPolicy: {{ .Values.gateway.imagePullPolicy | default "IfNotPresent" }}
           args:
             - --pool-name={{ .Values.gateway.poolName }}
             - --pool-namespace={{ .Release.Namespace }}
             - --grpc-port=9002
+            - --grpc-health-port=9003
             - --metrics-port=9090
+            - --config-file=/etc/epp/epp-config.yaml
+            - --allow-experimental-plugins=true
+            - --metrics-endpoint-auth=false
+            - --ha-enable-leader-election=false
           ports:
             - name: grpc
               containerPort: 9002
+            - name: grpc-health
+              containerPort: 9003
             - name: metrics
               containerPort: 9090
+          livenessProbe:
+            grpc:
+              port: 9003
+              service: liveness
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          readinessProbe:
+            grpc:
+              port: 9003
+              service: readiness
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          volumeMounts:
+            - name: epp-config
+              mountPath: /etc/epp
+            - name: cache
+              mountPath: /cache
           securityContext:
             allowPrivilegeEscalation: false
+      volumes:
+        - name: epp-config
+          configMap:
+            name: {{ .Values.gateway.eppServiceName }}-config
+        - name: cache
+          emptyDir: {}
 ---
 apiVersion: v1
 kind: Service
@@ -71,6 +171,9 @@ spec:
     - name: grpc
       port: 9002
       targetPort: 9002
+    - name: grpc-health
+      port: 9003
+      targetPort: 9003
     - name: metrics
       port: 9090
       targetPort: 9090

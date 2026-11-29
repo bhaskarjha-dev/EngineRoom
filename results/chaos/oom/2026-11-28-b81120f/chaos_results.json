@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "scenario": "oom",
+  "mode": "cluster_kind",
+  "timestamp": "2026-11-28T17:49:30.661024+00:00",
+  "commit_sha": "b81120f",
+  "repeats": 3,
+  "median_recovery_seconds": 4.729,
+  "max_recovery_seconds": 5.156,
+  "all_within_300s": true,
+  "runs": [
+    {
+      "repeat": 1,
+      "fault_observed": true,
+      "healthy_post_recovery": true,
+      "recovery_seconds": 4.729,
+      "within_5min_target": true,
+      "termination_reason": "OOMKilled"
+    },
+    {
+      "repeat": 2,
+      "fault_observed": true,
+      "healthy_post_recovery": true,
+      "recovery_seconds": 5.156,
+      "within_5min_target": true,
+      "termination_reason": "OOMKilled"
+    },
+    {
+      "repeat": 3,
+      "fault_observed": true,
+      "healthy_post_recovery": true,
+      "recovery_seconds": 4.616,
+      "within_5min_target": true,
+      "termination_reason": "OOMKilled"
+    }
+  ]
+}
