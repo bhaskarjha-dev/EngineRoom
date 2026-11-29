@@ -21,6 +21,7 @@ check:
 	uv lock --check
 	$(PYTHON) scripts/check_hygiene.py
 	cd controller && golangci-lint run && go vet ./... && go test -race ./api/... ./internal/registry/... ./internal/holdout/... ./internal/slo/...
+	cd deploy/gateway/epp-plugin && golangci-lint run && go vet ./... && go test -race ./...
 	$(TOFU) fmt -check -recursive deploy/terraform/
 	$(TOFU) -chdir=deploy/terraform init -backend=false && $(TOFU) -chdir=deploy/terraform validate && $(TOFU) -chdir=deploy/terraform test
 	$(HELM) lint deploy/chart

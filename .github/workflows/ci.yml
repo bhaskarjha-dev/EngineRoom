@@ -76,6 +76,12 @@ jobs:
           ENVTEST_ASSETS="$("$(go env GOPATH)/bin/setup-envtest" use 1.37.0 -p path)"
           KUBEBUILDER_ASSETS="$ENVTEST_ASSETS" go test -v -race ./...
 
+      - name: Verify standalone EPP plugin Go package
+        working-directory: deploy/gateway/epp-plugin
+        run: |
+          go vet ./...
+          go test -v -race ./...
+
   iac-helm-and-kind:
     name: OpenTofu, Helm 4 & kind E2E
     runs-on: ubuntu-latest
