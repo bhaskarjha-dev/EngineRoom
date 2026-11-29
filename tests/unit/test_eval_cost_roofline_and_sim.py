@@ -198,6 +198,57 @@ def test_offline_parity_cost_roofline_and_simulator_drills(tmp_path: Path) -> No
     assert len(ev["rows"]) == 2
     assert any("42.5 tok/s" in r["value"] for r in ev["rows"])
 
+    # Ensure measured parity supersedes lexicographically higher uncommitted-offline directory
+    offline_p = tmp_path / "repo" / "results" / "parity" / "2026-11-28-uncommitted-offline"
+    measured_p = tmp_path / "repo" / "results" / "parity" / "2026-11-28-b81120f"
+    offline_p.mkdir(parents=True)
+    measured_p.mkdir(parents=True)
+    (offline_p / "parity_summary.json").write_text(
+        json.dumps(
+            {
+                "mode": "offline_fixture",
+                "hardware": "Offline",
+                "comparisons": [
+                    {
+                        "arm": "bf16_aa_fixture",
+                        "model_id": "offline",
+                        "n": 10,
+                        "delta_points": 0.0,
+                        "ci_low": 0.0,
+                        "ci_high": 0.0,
+                        "decision": "pass",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    (measured_p / "parity_summary.json").write_text(
+        json.dumps(
+            {
+                "mode": "measured",
+                "hardware": "RTX 3500 Ada",
+                "comparisons": [
+                    {
+                        "arm": "fp8",
+                        "model_id": "Qwen/Qwen3-4B-FP8",
+                        "n": 350,
+                        "delta_points": 0.0,
+                        "ci_low": 0.0,
+                        "ci_high": 0.0,
+                        "decision": "pass",
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    ev2 = generate_evidence_report(repo_root=tmp_path / "repo")
+    parity_rows = [r for r in ev2["rows"] if r["id"].startswith("parity-")]
+    assert len(parity_rows) == 1
+    assert parity_rows[0]["id"] == "parity-fp8"
+    assert parity_rows[0]["level"] == "V1"
+
 
 def test_latest_per_name_dedup_and_itl_preference(tmp_path: Path) -> None:
     for stamp, goodput, itl in [("2026-11-27-old", 10.0, 20.0), ("2026-11-28-new", 42.0, 8.0)]:
@@ -242,3 +293,97 @@ def test_latest_per_name_dedup_and_itl_preference(tmp_path: Path) -> None:
     assert roof["points"][0]["goodput_tok_s"] == 42.0
     # Uses pure decode best_p95_itl_ms (8 ms) rather than blended tpot (40 ms)
     assert roof["points"][0]["decode_gbps"] == round((4.2e9 / 0.008) / 1e9, 2)
+
+
+def test_cluster_evidence_priority_drift_and_quantized_pricing(tmp_path: Path) -> None:
+    from engineroom.config import load_price_table
+
+    prices = load_price_table()
+    for mid in ("Qwen/Qwen3-4B-FP8", "Qwen/Qwen3-4B-AWQ", "regulatory-extract-v1"):
+        usd, inr = prices.compute_cost(mid, 1000, 0, 500)
+        assert usd > 0.0 and inr > 0.0
+
+    # Verify sampled_core_traces.json drives V1 sampled_traces drift mode cleanly
+    drift_res = run_nightly_drift_check(
+        dataset_path=Path("eval/cases/cases_core.jsonl"),
+        out_dir=tmp_path / "drift_real",
+    )
+    assert drift_res["source_mode"] == "sampled_traces"
+    assert drift_res["n_sampled"] == 40
+    assert drift_res["mean_score"] >= 90.0
+
+    # Verify evidence prefers cluster_kind & sampled_traces over lexicographically higher uncommitted/sim
+    repo = tmp_path / "repo"
+    (repo / "contracts" / "c8").mkdir(parents=True)
+    (repo / "contracts" / "c8" / "evidence.schema.json").write_text(
+        Path("contracts/c8/evidence.schema.json").read_text(encoding="utf-8"), encoding="utf-8"
+    )
+    up_dir = repo / "results" / "platform" / "up"
+    up_dir.mkdir(parents=True)
+    (up_dir / "up_status.json").write_text(
+        json.dumps({"mode": "cluster_kind", "ready_pods": 7, "total_pods": 7, "commit_sha": "abc"}),
+        encoding="utf-8",
+    )
+    (up_dir / "audit.json").write_text(json.dumps({"clean": True}), encoding="utf-8")
+
+    for tag, mode in [("2026-11-28-abc", "cluster_kind"), ("2026-11-28-uncommitted", "simulator")]:
+        cdir = repo / "results" / "platform" / "canary" / tag
+        cdir.mkdir(parents=True)
+        (cdir / "canary_results.json").write_text(
+            json.dumps(
+                {
+                    "mode": mode,
+                    "commit_sha": "abc",
+                    "valid_adapter_promoted": True,
+                    "bad_adapter_rolled_back": True,
+                    "promoted_detail": {"target_weight": 100, "observed_requests": 25},
+                    "rollback_detail": {"target_weight": 0},
+                }
+            ),
+            encoding="utf-8",
+        )
+    ev = generate_evidence_report(repo_root=repo)
+    by_id = {r["id"]: r for r in ev["rows"]}
+    assert by_id["platform-kind-cluster"]["level"] == "V1"
+    assert by_id["platform-adapter-canary"]["level"] == "V1"
+
+    # Verify optional ncu_kernels.json renders cleanly into roofline markdown and JSON
+    ncu_dir = tmp_path / "ncu_roof"
+    ncu_dir.mkdir()
+    (ncu_dir / "ncu_kernels.json").write_text(
+        json.dumps(
+            {
+                "tool": "NVIDIA Nsight Compute 2025.3.1 (ncu)",
+                "kernels": [
+                    {
+                        "label": "Prefill BF16",
+                        "kernel": "ampere_bf16_s1688gemm",
+                        "metrics": {
+                            "gpu__time_duration.sum": {"value": 1290.0, "unit": "us"},
+                            "sm__throughput.avg.pct_of_peak_sustained_elapsed": {
+                                "value": 87.87,
+                                "unit": "%",
+                            },
+                            "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+                                "value": 87.87,
+                                "unit": "%",
+                            },
+                            "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+                                "value": 14.65,
+                                "unit": "%",
+                            },
+                        },
+                    }
+                ],
+            }
+        ),
+        encoding="utf-8",
+    )
+    ncu_doc = tmp_path / "ncu_roof.md"
+    ncu_rep = generate_roofline_report(
+        study_results_root=tmp_path / "results" / "study",
+        out_dir=ncu_dir,
+        doc_path=ncu_doc,
+    )
+    assert "ncu_kernels" in ncu_rep
+    assert "ampere_bf16_s1688gemm" in ncu_doc.read_text(encoding="utf-8")
