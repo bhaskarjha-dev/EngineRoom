@@ -2,9 +2,9 @@
   "schema_version": "1.0.0",
   "project": "engineroom",
   "repository": "https://github.com/bhaskarjha-dev/engineroom",
-  "generated_at": "2026-11-29T05:02:10.848743+00:00",
-  "commit_sha": "9096cf1",
-  "ci_run_url": "https://github.com/bhaskarjha-dev/EngineRoom/actions/runs/46224517749",
+  "generated_at": "2026-11-29T05:09:06.542377+00:00",
+  "commit_sha": "c3e94cb",
+  "ci_run_url": "https://github.com/bhaskarjha-dev/EngineRoom/actions/runs/46227590683",
   "rows": [
     {
       "id": "study-merged-weights-bf16",
@@ -249,7 +249,7 @@
       "repro_minutes": 2.0,
       "repro_cost_inr": 0.0,
       "date": "2026-11-29",
-      "commit": "9096cf1",
+      "commit": "c3e94cb",
       "model_or_hardware": "Qwen/Qwen3-4B-BF16-AA / NVIDIA RTX 3500 Ada Generation Laptop GPU (12 GB)",
       "results_path": "results/parity/2026-11-28-b81120f/parity_summary.json"
     },
@@ -268,7 +268,7 @@
       "repro_minutes": 2.0,
       "repro_cost_inr": 0.0,
       "date": "2026-11-29",
-      "commit": "9096cf1",
+      "commit": "c3e94cb",
       "model_or_hardware": "Qwen/Qwen3-4B-FP8 / NVIDIA RTX 3500 Ada Generation Laptop GPU (12 GB)",
       "results_path": "results/parity/2026-11-28-b81120f/parity_summary.json"
     },
@@ -287,7 +287,7 @@
       "repro_minutes": 2.0,
       "repro_cost_inr": 0.0,
       "date": "2026-11-29",
-      "commit": "9096cf1",
+      "commit": "c3e94cb",
       "model_or_hardware": "Qwen/Qwen3-4B-AWQ-W4A16 / NVIDIA RTX 3500 Ada Generation Laptop GPU (12 GB)",
       "results_path": "results/parity/2026-11-28-b81120f/parity_summary.json"
     },
@@ -306,7 +306,7 @@
       "repro_minutes": 0.5,
       "repro_cost_inr": 0.0,
       "date": "2026-11-29",
-      "commit": "9096cf1",
+      "commit": "c3e94cb",
       "model_or_hardware": "Qwen/Qwen3-4B / rtx-3500-ada-12gb",
       "results_path": "results/cost/cost_report.json"
     },
@@ -382,7 +382,7 @@
       "repro_minutes": 1.0,
       "repro_cost_inr": 0.0,
       "date": "2026-11-29",
-      "commit": "9096cf1",
+      "commit": "c3e94cb",
       "model_or_hardware": "Go 1.27 + envtest 1.37.0",
       "results_path": "results/platform/envtest_summary.json"
     },
