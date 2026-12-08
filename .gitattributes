@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.ps1 text eol=crlf
+*.png binary
+*.ncu-rep binary
+*.nsys-rep binary
+*.db binary
+*.safetensors binary
