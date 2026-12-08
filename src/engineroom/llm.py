@@ -304,9 +304,9 @@ class ModelRouter:
                 for b in msg.content
                 if getattr(b, "type", None) == "text"
             ]
-            in_tok = int(getattr(msg.usage, "input_tokens", 0) or 0)
-            cached_tok = int(getattr(msg.usage, "cache_read_input_tokens", 0) or 0)
-            out_tok = int(getattr(msg.usage, "output_tokens", 0) or 0)
+            in_tok = getattr(msg.usage, "input_tokens", 0) or 0
+            cached_tok = getattr(msg.usage, "cache_read_input_tokens", 0) or 0
+            out_tok = getattr(msg.usage, "output_tokens", 0) or 0
             return "\n".join(text_parts), in_tok, cached_tok, out_tok
 
         import openai

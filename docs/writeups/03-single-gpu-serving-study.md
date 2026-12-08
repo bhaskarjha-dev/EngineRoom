@@ -1,6 +1,6 @@
 # Single-GPU LLM Serving Study: $/M Output Tokens at a Two-Part Tail-Latency SLO
 
-This write-up documents the single-GPU serving, quantization parity, ablation, roofline, and unit-economics measurements recorded in [evidence.json](../../evidence.json) and under `results/` on commit `b81120f`.
+This write-up documents the single-GPU serving, quantization parity, ablation, roofline, and unit-economics measurements recorded in [evidence.json](../../evidence.json) and under `results/` (primary serving sweeps anchored to commit `b81120f`; CUDA-event roofline, `ncu`/`nsys` profiles, SVG figures, and reconciled cost ledger updated through HEAD).
 
 ## 1. Hardware, Engines, and Experimental Controls
 
@@ -88,10 +88,10 @@ Using `configs/prices.yaml` (`2026-11-28`) and a `4:1` input-to-output token rat
 
 - **Lowest measured self-hosted unit cost:** `vLLM` `AWQ W4A16` at `$0.0938/M` output tokens (`7.97 INR/M`), versus `$0.1139/M` (`9.68 INR/M`) for `vLLM` `FP8` and `$0.2608/M` (`22.17 INR/M`) for `vLLM` `BF16` on `citeright-rag`.
 - **Monthly volume break-even:** At `$0.22/hr` amortized workstation baseline (`$160.60/month` for `730 hours`), dedicated self-hosting crosses below `$0.7000/M` hosted API spend at **`229.43 M` output tokens/month** (`$160.60` vs. `$175.00/month` hosted at `250 M` output tok/mo; `$160.60` vs. `$700.00/month` at `1,000 M` output tok/mo).
-- **Logged GPU-hours and cloud spend:** [docs/ops/session-log.md](../ops/session-log.md) records `1.103` local `RTX 3500 Ada 12 GB` GPU-hours (`0.727` study hours plus `0.376` ablation hours) at `0.00 INR` cloud spend, with the `1-hour 24 GB L4` confirmation (`<= 200 INR` cap) and personal GCP trial GKE run pending human execution.
+- **Logged GPU-hours and cloud spend:** [docs/ops/session-log.md](../ops/session-log.md) records `1.103` local `RTX 3500 Ada 12 GB` GPU-hours (`0.727` study hours plus `0.376` ablation hours) at `0.00 INR` cloud spend, while external cloud runs (the budgeted 1-hour `24 GB L4` confirmation and GCP trial GKE run) remain deferred and unbilled.
 
 ## 7. Explicit Non-Claims
 
 - All measured numbers apply strictly to `NVIDIA RTX 3500 Ada Generation Laptop GPU` (`12 GB`), `Qwen/Qwen3-4B` / `Qwen/Qwen3-0.6B`, pinned `vLLM 0.34.0` / `SGLang 0.5.23`, and the synthetic CiteRight/Dutybound trace and extraction suites; they are not a universal hardware or model ranking.
-- `NVIDIA L4 24 GB` figures in `docs/roofline.md` and `cost_report.json` (`$474.50/month` at `$0.65/hr`) are modeled from datasheet and price-table parameters until the human-executed 1-hour L4 confirmation run completes.
+- `NVIDIA L4 24 GB` figures in `docs/roofline.md` and `cost_report.json` (`$474.50/month` at `$0.65/hr`) are modeled strictly from datasheet and price-table parameters (1-hour external confirmation run currently deferred).
 - Structured JSON-schema extraction parity does not establish parity on open-ended creative or unconstrained reasoning tasks.

@@ -3,7 +3,10 @@
 from __future__ import annotations
 
 import json
+import threading
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from typing import Any
 
 import anyio
 import jsonschema
@@ -109,3 +112,91 @@ def test_c5_offline_router_and_c6_fixture_validate() -> None:
 
     c8_schema = json.loads(Path("contracts/c8/evidence.schema.json").read_text(encoding="utf-8"))
     jsonschema.Draft202012Validator.check_schema(c8_schema)
+
+
+def test_c5_live_engineroom_router_with_loopback_http_and_sanitized_otel() -> None:
+    exporter = JsonListSpanExporter()
+    tm = TelemetryManager(json_exporter=exporter)
+    router = ModelRouter(telemetry=tm, offline_mode=False)
+    captured_requests: list[dict[str, Any]] = []
+
+    payload = {
+        "id": "chatcmpl-local-test",
+        "object": "chat.completion",
+        "model": "Qwen/Qwen3-4B",
+        "choices": [
+            {
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": json.dumps(
+                        {
+                            "doc_id": "RBI-DOR-2026-14",
+                            "clause_id": "RBI-DOR-2026-14#4.1",
+                            "effective_date": "2026-04-01",
+                            "applicable_entities": ["bank"],
+                            "obligation_summary": "Maintain LCR buffer cleanly.",
+                            "severity": "mandatory",
+                        }
+                    ),
+                },
+                "finish_reason": "stop",
+            }
+        ],
+        "usage": {
+            "prompt_tokens": 120,
+            "completion_tokens": 32,
+            "total_tokens": 152,
+            "prompt_tokens_details": {"cached_tokens": 80},
+        },
+    }
+
+    class _Handler(BaseHTTPRequestHandler):
+        def do_POST(self) -> None:
+            length = int(self.headers.get("Content-Length", "0"))
+            raw_body = self.rfile.read(length).decode("utf-8")
+            captured_requests.append(json.loads(raw_body))
+            body = json.dumps(payload).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def log_message(self, format: str, *args: object) -> None:
+            return
+
+    server = ThreadingHTTPServer(("127.0.0.1", 0), _Handler)
+    port = server.server_address[1]
+    thread = threading.Thread(target=server.serve_forever, daemon=True)
+    thread.start()
+
+    async def _run() -> None:
+        parsed, res = await router.generate_structured(
+            alias="chat-default",
+            system_prompt="Extract regulatory JSON.",
+            user_prompt="SECRET RAW INPUT TEXT",
+            response_schema=_ProbeOutput,
+            case_id="ext-099",
+            base_url_override=f"http://127.0.0.1:{port}/v1",
+        )
+        assert parsed.doc_id == "RBI-DOR-2026-14"
+        assert res.input_tokens == 120
+        assert res.cached_tokens == 80
+        assert res.output_tokens == 32
+        assert res.cost_usd > 0.0 and res.cost_inr > 0.0
+
+    try:
+        anyio.run(_run)
+    finally:
+        server.shutdown()
+        server.server_close()
+
+    tm.shutdown()
+    assert len(captured_requests) == 1
+    assert captured_requests[0]["chat_template_kwargs"] == {"enable_thinking": False}
+    assert len(exporter.spans) == 1
+    attrs = exporter.spans[0]["attributes"]
+    assert attrs["gen_ai.provider.name"] == "engineroom"
+    assert attrs["app.eval.case_id"] == "ext-099"
+    assert "SECRET RAW INPUT TEXT" not in json.dumps(exporter.spans)

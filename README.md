@@ -47,7 +47,7 @@ Self-hosted LLM serving: a single-GPU study of cost at a two-part tail-latency S
 - Kubernetes platform drills executed locally use a 2-node `kind` cluster (`llm-d-inference-sim:v1.2.0`, `llm-d-router-endpoint-picker:v1.0.0`, Go controller, `MLflow 3.18.0`, `KEDA 2.21.1`, and `Prometheus v3.5.0`) rather than 30-day unattended multi-region production traffic.
 - `AdapterRollout` strictly decides adapter promotion and rollback state; traffic splitting, KV-cache/queue-aware routing, and priority load shedding remain inside `InferencePool` and `llm-d 1.0`.
 - Public list-price break-even lines derive from committed `configs/prices.yaml` tables rather than private committed-use enterprise discounts.
-- Pending human-executed cloud runs (such as the budgeted 1-hour `24 GB L4` confirmation and personal GCP trial GKE deployment) remain marked pending until executed and logged.
+- External cloud runs (the 1-hour `24 GB L4` confirmation and GCP GKE trial preview) remain unexecuted/deferred and unbilled (`0.00 INR`); all local single-GPU (`RTX 3500 Ada 12 GB`) and 2-node `kind` cluster measurements are complete and verified.
 
 ## Quick Start
 
